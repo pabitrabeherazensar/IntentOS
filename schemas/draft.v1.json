@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sentinel/draft.v1.json",
+  "title": "Story or bug draft v1",
+  "description": "A story or bug draft in Given / When / Then. Rules: AGT-1, FMT-1 to FMT-8, EVD-8, ACT-6.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "draft_id", "kind", "title", "given", "when", "then", "source_refs", "labels", "dedupe_key", "approval"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "draft_id": { "type": "string", "pattern": "^D-[0-9]{4,}$" },
+    "kind": { "enum": ["story", "bug"] },
+    "title": { "type": "string", "minLength": 3 },
+    "given": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "when": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "then": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "actual": { "type": "string", "minLength": 1 },
+    "severity": { "enum": ["critical", "major", "minor"] },
+    "environment": { "type": "string", "minLength": 1 },
+    "source_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "spec_ref": { "type": ["string", "null"] },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "labels": { "type": "array", "items": { "type": "string" }, "contains": { "const": "AI-generated" } },
+    "dedupe_key": { "type": "string", "minLength": 1 },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["pending", "approved", "edited", "rejected"] },
+        "approver": { "type": ["string", "null"] },
+        "at": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "bug" } }, "required": ["kind"] },
+      "then": {
+        "required": ["actual", "severity", "environment", "evidence"],
+        "properties": { "evidence": { "minItems": 2 } }
+      }
+    }
+  ]
+}

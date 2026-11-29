@@ -1,0 +1,85 @@
+# One-day build
+
+This compresses the four-week plan in `plan.md` into one working day. Protect the skeleton first. If time runs out, cut from P2, never from P0.
+
+## Goal
+
+An end-to-end run on a synthetic project: a masked chat thread becomes a verified finding or story draft, the owner approves it on a card, and one labelled issue appears in a sandbox GitHub repo. A failed automation run becomes a bug with screenshot and evidence the same way. Everything is logged.
+
+## Priorities
+
+| Priority | What | Specs |
+| --- | --- | --- |
+| P0 | Guardrails, masking, scope-drift finding, verifier, story and bug drafts, executor with approval gate, duplicate check, kill switch, budget cap, owner card, audit log | SPEC-01, 02, 03, 05, 06, 07, 08, 09, 10, 11 |
+| P1 | Evaluation on the small labelled set, README for other teams, template repository setting | none (see hour 8) |
+| P2 | Schedule-risk agent, dependency agent, bias slices, second tracker adapter, real Teams or Graph, vector index | SPEC-04 |
+
+## Hour plan
+
+| Hour | Build | Specs |
+| --- | --- | --- |
+| 1 | Repo scaffold, config, schema checks in CI, fake LLM and fake tracker, audit log, kill switch, budget wrapper | SPEC-06, 09, 10 |
+| 2 | Synthetic data: SOW, backlog, labelled requests, sprints, a few failed automation runs with screenshots | none |
+| 3 | Simulated feed, masking, baseline loader, BM25 retrieval | SPEC-01 |
+| 4 | Scope-drift agent, verifier, orchestrator, LangGraph wiring | SPEC-03, 02 |
+| 5 | Story from discussion, bug from automation | SPEC-11, 07 |
+| 6 | Executor with the GitHub Issues adapter, duplicate check | SPEC-05, 08 |
+| 7 | Streamlit owner card: approve, edit, reject, with evidence shown | none |
+| 8 | Run on the labelled set, record results, demo run, README | none |
+
+## Synthetic data sizes (reduced for one day)
+
+| Part | Size |
+| --- | --- |
+| SOW | 15 clauses, with explicit inclusions and exclusions |
+| Backlog | 20 stories linked to clauses |
+| Labelled requests | 30 (10 in scope, 10 clarification, 10 new scope), mixed writing styles, 10 of them held out |
+| Sprint history | 6 sprints |
+| Automation runs | 8 failed and 4 passed, using `schemas/run-result.v1.json` |
+
+## Exceptions to log (rulebook AUD-7)
+
+Each needs a reason, an approver and an end date. The approver is the lead, to confirm. Record the confirmation here.
+
+| ID | Rule | Exception | Reason | Approver | Ends |
+| --- | --- | --- | --- | --- | --- |
+| EXC-1 | DAT-4 | Models are GitHub Models, not the Zensar Azure tenant | Free, and the data is synthetic | Lead (to confirm) | Before any non-synthetic data |
+| EXC-2 | QLT-5, decision 8 | Test set of 30, not 120 | One-day build | Lead (to confirm) | When a full evaluation is run |
+| EXC-3 | ACT-10 | Sandbox tracker is a GitHub repo's issues, not Jira or ADO | No Jira or ADO account, and the goal is free tooling | Lead (to confirm) | When a Jira or ADO adapter is added |
+| EXC-4 | DAT-3, DAT-5 | Simulated feed, so no Entra ID permissions or channel opt-in in the demo | No tenant access needed for a synthetic demo | Lead (to confirm) | When a Graph connector is added |
+| EXC-5 | EVD-5 | If SPEC-04 is skipped, the card shows no impact estimate | Schedule-risk agent deferred | Lead (to confirm) | When SPEC-04 is built |
+
+## Rulebook decisions, closed for today
+
+| # | Decision | Choice |
+| --- | --- | --- |
+| 1 | Teams and Graph | Simulated feed behind a source interface |
+| 2 | Framework | LangGraph |
+| 3 | First tracker | Sandbox GitHub repo issues, behind a tracker adapter |
+| 4 | Automation tool and result format | Saved runs in `schemas/run-result.v1.json`, produced with Playwright on a synthetic page |
+| 5 | Owner in the demo | A team member (the domain owner) |
+| 6 | Retention | Delete masked text after the demo. Keep the audit log for the project |
+| 7 | Thresholds | Confidence 0.70, approval expiry 7 days |
+| 8 | Test set | 30 requests (see EXC-2) |
+| 9 | Credit budget | A cap per run in config, and a pause at the cap |
+| 10 | Dates | One day |
+
+## Demo script
+
+1. Start the owner card (`streamlit run app/card.py`).
+2. Show a chat thread with a name and an email, and the masked version stored.
+3. A request for single sign-on becomes a new-scope finding that cites its SOW clause.
+4. Approve a story. One labelled issue appears in the sandbox repo.
+5. Show a failed automation run become a bug with screenshot and log. Approve it.
+6. Approve the same bug again. No second issue is created.
+7. Turn the kill switch on. The next action is blocked.
+8. Open the audit log and trace one issue back to its source.
+
+## Done checklist
+
+- [ ] P0 specs pass their tests
+- [ ] Demo script runs end to end
+- [ ] Results from the 30-request set are recorded
+- [ ] Poster figures are marked Measured only if they come from this run, otherwise Estimated
+- [ ] Exceptions above are confirmed by the lead
+- [ ] The repo is marked as a template repository, with a README: configure, shadow run, go live

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sentinel/finding.v1.json",
+  "title": "Finding v1",
+  "description": "A scope-drift, schedule-risk or dependency finding. Rules: AGT-1, AGT-2, AGT-4, EVD-1, EVD-2, EVD-5, EVD-7.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "finding_id", "project_id", "type", "source_ref", "baseline_refs", "confidence", "evidence", "created_at"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "finding_id": { "type": "string", "pattern": "^F-[0-9]{4,}$" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "type": { "enum": ["scope_drift", "schedule_risk", "dependency"] },
+    "source_ref": { "type": "string", "minLength": 1 },
+    "baseline_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "open_question": { "type": ["string", "null"] },
+    "classification": { "enum": ["in_scope", "clarification", "new_scope"] },
+    "impact_days": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "method", "inputs"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0 },
+        "method": { "type": "string", "minLength": 1 },
+        "inputs": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "evidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "reason"],
+      "properties": {
+        "verdict": { "enum": ["pass", "reject"] },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "anyOf": [
+    { "properties": { "baseline_refs": { "minItems": 1 } } },
+    { "required": ["open_question"], "properties": { "open_question": { "type": "string", "minLength": 1 } } }
+  ],
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "scope_drift" } }, "required": ["type"] }, "then": { "required": ["classification"] } }
+  ]
+}
