@@ -1,11 +1,20 @@
 """Story and bug agent. SPEC-11: story from a masked team discussion."""
 import itertools
 import re
+from pathlib import Path
 
 from sentinel.agents.common import ModelOutputInvalid, ask_json
+from sentinel.guardrails.masking import mask
 from sentinel.guardrails.schema_check import validate
 
 _ids = itertools.count(1)
+
+BUG_PROMPT = """A synthetic automation test failed. Reply with JSON only: {{"title": short bug title, "severity": "critical" | "major" | "minor"}}.
+Test: {test}
+Failed step: {when}
+Expected: {expected}
+Actual: {actual}
+"""
 
 STORY_PROMPT = """Turn the masked team discussion into user stories in Given / When / Then.
 Reply with JSON only: {{"stories": [{{"title", "given": [line], "when": [line], "then": [line], "open_questions": [string]}}]}}
@@ -30,8 +39,43 @@ def _slug(s: str) -> str:
 
 
 class StoryBugAgent:
-    def __init__(self, llm, baseline, project_id, audit=None):
+    def __init__(self, llm, baseline, project_id, audit=None, evidence_dir=None, root=None):
         self.llm, self.baseline, self.project_id, self.audit = llm, baseline, project_id, audit
+        self.evidence_dir = Path(evidence_dir or "audit/evidence")
+        self.root = Path(root or Path(__file__).resolve().parents[3])
+
+    def bug_from_run(self, run: dict) -> dict | None:
+        """SPEC-07. Given/When/Then and evidence come from the run in code; the model sets title and severity."""
+        if run["status"] != "failed":
+            return None
+        fs = run["failed_step"]
+        given = run["steps"][: fs - 1] or [f"the test starts in {run['environment']}"]
+        when, then = [run["steps"][fs - 1]], [run["expected"]]
+        prompt = BUG_PROMPT.format(test=run["test_id"], when=when[0], expected=run["expected"], actual=run["actual"])
+        try:
+            out = ask_json(self.llm, prompt, "model-bug.v1.json")
+        except ModelOutputInvalid as e:
+            self._log(spec="SPEC-07", action="no_draft", input=run["run_id"], reason=str(e))
+            return None
+        log_text = (self.root / run["log"]).read_text(encoding="utf-8")
+        masked_log = self.evidence_dir / f"{run['run_id']}.log"
+        masked_log.parent.mkdir(parents=True, exist_ok=True)
+        masked_log.write_text(mask(log_text), encoding="utf-8")  # FMT-8
+        questions = []
+        if not run.get("spec_ref"):
+            questions.append("No matching story: possible missing story. Which requirement does this test cover?")
+        d = {
+            "schema_version": "1.0", "draft_id": f"D-{next(_ids):04d}", "kind": "bug", "title": out["title"],
+            "given": given, "when": when, "then": then, "actual": run["actual"], "severity": out["severity"],
+            "environment": run["environment"], "source_refs": [f"run://{run['run_id']}#step{fs}"],
+            "evidence": [run["screenshot"], str(masked_log)], "spec_ref": run.get("spec_ref"),
+            "open_questions": questions, "labels": ["AI-generated", "automation-found"],
+            "dedupe_key": f"bug|{run['test_id']}|step{fs}|{_slug(run['actual'])}",
+            "approval": {"status": "pending", "approver": None, "at": None},
+        }
+        validate(d, "draft.v1.json")
+        self._log(spec="SPEC-07", action="drafted", input=run["run_id"], output=d["title"], draft_id=d["draft_id"])
+        return d
 
     def _log(self, **f):
         if self.audit:

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sentinel/model-bug.v1.json",
+  "title": "Bug model output v1",
+  "description": "The model may only tidy the title and set severity. Steps and evidence come from the run. Rules: AGT-4, EVD-8, FMT-4.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "severity"],
+  "properties": {
+    "title": { "type": "string", "minLength": 3 },
+    "severity": { "enum": ["critical", "major", "minor"] }
+  }
+}
