@@ -47,7 +47,9 @@ Each needs a reason, an approver and an end date. The approver is the lead, to c
 | EXC-2 | QLT-5, decision 8 | Test set of 30, not 120 | One-day build | Lead (to confirm) | When a full evaluation is run |
 | EXC-3 | ACT-10 | Sandbox tracker is a GitHub repo's issues, not Jira or ADO | No Jira or ADO account, and the goal is free tooling | Lead (to confirm) | When a Jira or ADO adapter is added |
 | EXC-4 | DAT-3, DAT-5 | Simulated feed, so no Entra ID permissions or channel opt-in in the demo | No tenant access needed for a synthetic demo | Lead (to confirm) | When a Graph connector is added |
-| EXC-5 | EVD-5 | If SPEC-04 is skipped, the card shows no impact estimate | Schedule-risk agent deferred | Lead (to confirm) | When SPEC-04 is built |
+| EXC-5 | EVD-5 | If SPEC-04 is skipped, the card shows no impact estimate | Schedule-risk agent deferred | Lead (to confirm) | N/A: SPEC-04 was built, so this exception is not used |
+| EXC-6 | CLAUDE.md workflow | All specs built in one session, one branch per spec, instead of a fresh session per spec | Owner asked for the whole project in one day | Owner of this build (lead to confirm) | End of the one-day build |
+| EXC-7 | DAT-2 (quality, not a breach) | The Presidio name model over-masks some words (for example Safari and Apple Pay become PERSON) | Over-masking is the safe direction; recorded so the eval is read with it in mind | Lead (to confirm) | When masking is tuned |
 
 ## Rulebook decisions, closed for today
 
@@ -77,9 +79,9 @@ Each needs a reason, an approver and an end date. The approver is the lead, to c
 
 ## Done checklist
 
-- [ ] P0 specs pass their tests
-- [ ] Demo script runs end to end
-- [ ] Results from the 30-request set are recorded
+- [x] P0 specs pass their tests (SPEC-01 to 11 including SPEC-04; `pytest -q`)
+- [x] Demo script runs end to end offline (`python -m sentinel.demo`). Live run (`--live`) is pending the sandbox repo and tokens in `.env`
+- [ ] Results from the 30-request set are recorded (pending: needs `python -m sentinel.eval --live`; no live figures exist yet)
 - [ ] Poster figures are marked Measured only if they come from this run, otherwise Estimated
 - [ ] Exceptions above are confirmed by the lead
 - [ ] The repo is marked as a template repository, with a README: configure, shadow run, go live
