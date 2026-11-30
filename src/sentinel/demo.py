@@ -1,6 +1,7 @@
 """End-to-end demo (docs/one-day-build.md demo script). Run: py -m sentinel.demo [--live]
 
 Offline by default: a scripted model and a fake tracker, so it needs no accounts.
+--live-tracker keeps the scripted model but writes to the real sandbox repo.
 --live uses GitHub Models and the sandbox repo from .env and config.
 """
 import json
@@ -44,19 +45,24 @@ def scripted_model(prompt: str) -> str:
     return json.dumps({"classification": "new_scope", "baseline_refs": [clause], "confidence": 0.9})
 
 
-def run_demo(workdir, live=False, out=print) -> dict:
+def run_demo(workdir, live=False, live_tracker=False, out=print) -> dict:
     work = Path(workdir)
     work.mkdir(parents=True, exist_ok=True)
     cfg_dir = work / "projects"
     cfg_dir.mkdir(exist_ok=True)
     shutil.copy(ROOT / "config" / "projects" / "demo.yaml", cfg_dir / "demo.yaml")
     audit = AuditLog(work / "audit.jsonl", prompt_version="demo-1", model="github-models" if live else "scripted")
+    (work / "queue.json").unlink(missing_ok=True)  # a demo run starts with an empty approval queue
     queue = Queue(work / "queue.json")
     if live:
         from sentinel.env import make_tracker, paths
         from sentinel.llm.github_models import GitHubModelsLLM
         paths()
         real, tracker = GitHubModelsLLM(), make_tracker("demo")
+    elif live_tracker:  # scripted model, real sandbox tracker
+        from sentinel.env import make_tracker, paths
+        paths()
+        real, tracker = FakeLLM(reply_fn=scripted_model), make_tracker("demo")
     else:
         real, tracker = FakeLLM(reply_fn=scripted_model), FakeTracker()
     llm = build_llm(real, "demo", "demo-run", audit, cfg_dir)
@@ -78,20 +84,20 @@ def run_demo(workdir, live=False, out=print) -> dict:
         f"impact {f['impact_days']['value']} days from {f['impact_days']['inputs']}")
 
     out("3. Owner approves the story: one labelled issue appears")
-    item = queue.pending()[0]
+    item = next(i for i in queue.pending() if i["kind"] == "story")
     s["story_result"] = owner.approve(item["item_id"], approver="domain-owner")
     out(f"   {s['story_result'].status}: {s['story_result'].issue_id}")
 
     out("4. A failed automation run becomes a bug with screenshot and log. Owner approves it")
     run = json.loads((DATA / "runs" / "R-001.json").read_text(encoding="utf-8"))
     pipe.process_run(run)
-    bug_item = queue.pending()[0]
+    bug_item = next(i for i in queue.pending() if i["kind"] == "bug")
     s["bug_result"] = owner.approve(bug_item["item_id"], approver="domain-owner")
     out(f"   {s['bug_result'].status}: {s['bug_result'].issue_id}")
 
     out("5. The same bug approved again: no second issue")
     pipe.process_run(run)
-    s["bug_again_result"] = owner.approve(queue.pending()[0]["item_id"], approver="domain-owner")
+    s["bug_again_result"] = owner.approve(next(i for i in queue.pending() if i["kind"] == "bug")["item_id"], approver="domain-owner")
     out(f"   {s['bug_again_result'].status}: existing item {s['bug_again_result'].issue_id}")
 
     out("6. Kill switch on: the next action is blocked")
@@ -100,7 +106,7 @@ def run_demo(workdir, live=False, out=print) -> dict:
     cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
     path.write_text(yaml.safe_dump({**cfg, "kill_switch": True}), encoding="utf-8")
     try:
-        owner.approve(queue.pending()[0]["item_id"], approver="domain-owner")
+        owner.approve(next(i for i in queue.pending() if i["kind"] == "bug")["item_id"], approver="domain-owner")
         s["kill_switch_blocked"] = False
     except ActionBlocked as e:
         s["kill_switch_blocked"] = True
@@ -118,5 +124,4 @@ def run_demo(workdir, live=False, out=print) -> dict:
 
 
 if __name__ == "__main__":
-    live = "--live" in sys.argv
-    run_demo(ROOT / "audit" / "demo", live=live)
+    run_demo(ROOT / "audit" / "demo", live="--live" in sys.argv, live_tracker="--live-tracker" in sys.argv)

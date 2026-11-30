@@ -8,7 +8,7 @@ from sentinel.trackers.render import marker
 
 class Resp:
     def __init__(self, status=200, data=None):
-        self.status_code, self._d, self.headers, self.text = status, data, {}, ""
+        self.status_code, self._d, self.headers, self.text = status, data, {"content-type": "application/json"}, ""
 
     def json(self):
         return self._d

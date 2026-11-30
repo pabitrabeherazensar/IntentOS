@@ -4,6 +4,7 @@ import subprocess
 
 import requests
 
+import sentinel.net  # noqa: F401  (OS certificate store)
 from sentinel.trackers.render import marker
 
 API = "https://api.github.com"

@@ -25,3 +25,10 @@ def test_demo_audit_traces_an_issue_back_to_its_source(tmp_path):
     assert any(e["action"] == "approved" and e["draft_id"] == created[0]["draft_id"] for e in entries)
     assert any(e["action"] == "classified" and e["input"] == created[0]["input"][0] for e in entries)
     assert s["trace"]
+
+
+def test_demo_is_repeatable_in_the_same_folder(tmp_path):
+    run_demo(tmp_path)
+    s = run_demo(tmp_path)  # stale queue items from the first run must not leak into the second
+    assert s["story_result"].issue_id == "ISSUE-1" and s["bug_result"].issue_id == "ISSUE-2"
+    assert s["bug_again_result"].status == "duplicate"

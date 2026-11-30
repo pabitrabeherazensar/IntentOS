@@ -3,6 +3,8 @@ from typing import TypedDict
 
 from langgraph.graph import END, StateGraph
 
+from sentinel.agents.scope_drift import FindingRejected
+
 
 class State(TypedDict, total=False):
     masked_text: str
@@ -17,7 +19,7 @@ def build_graph(scope_agent, risk_agent, verifier, story_agent):
     def classify(s: State) -> State:
         try:
             return {"finding": scope_agent.run(s["masked_text"], s["source_ref"])}
-        except Exception:  # FindingRejected is already logged by the agent
+        except FindingRejected:  # already logged by the agent; other errors must surface
             return {"finding": None}
 
     def estimate(s: State) -> State:

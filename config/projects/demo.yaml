@@ -8,6 +8,6 @@ thresholds:
   approval_expiry_days: 7
 max_revision_rounds: 2
 tracker:
-  sandbox_repo: ""   # owner/name of the SEPARATE sandbox repo. Never this repo.
+  sandbox_repo: "rashmi-thakur-zensar/sentinel-sandbox"
 llm:
   model: openai/gpt-4o-mini
