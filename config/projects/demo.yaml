@@ -1,0 +1,9 @@
+project: demo
+kill_switch: false
+budget:
+  max_calls: 50
+  max_tokens: 100000
+thresholds:
+  confidence: 0.70
+  approval_expiry_days: 7
+max_revision_rounds: 2
