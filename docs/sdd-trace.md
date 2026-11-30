@@ -27,6 +27,7 @@ How each spec was built under the SDD rules (rulebook section on SDD, SDD-1 to S
 | SPEC-09 Kill switch | ACT-9, RAI-9 | kill_switch_blocks_tier2_write; kill_switch_blocks_tier1_comment; block_is_logged; switch_off_allows_actions_again | `guardrails/killswitch.py`, `config.py` | db83106 |
 | SPEC-10 Budget cap pause | CST-1, CST-2, CST-7, CST-10 | run_pauses_at_cap; continue_requires_explicit_human_ok; calls_and_tokens_are_counted_per_run; revision_loop_stops_after_two_rounds; plus token cap, rate limit, per-approved metric | `guardrails/budget.py` | db83106 |
 | SPEC-11 Story from discussion | FMT-1, FMT-2, FMT-3, FMT-5, EVD-7, PRN-2 | thread_becomes_story_draft; story_has_source_link_and_label; ungrounded_detail_goes_to_open_questions; story_covers_one_outcome; plus nothing-grounded, draft logged | `agents/story_bug.py` (`story_from_thread`) | dd0f39b |
+| SPEC-12 Chat assistant (added later, owner-approved) | PRN-1, ACT-1, AGT-6, DAT-2, DAT-8, EVD-7, FMT-1 to FMT-5, CST-2, AUD-1, AUD-2, RAI-1 | pasted_text_is_masked_and_becomes_story_draft; vague_request_asks_instead_of_inventing; failed_run_becomes_bug_draft; passed_run_gives_no_bug; invalid_run_file_is_rejected_plainly; send_queues_pending_without_tracker_write; edit_before_send_is_logged; budget_cap_pauses_and_needs_human_ok; page_renders; page_story_flow_end_to_end | `assistant.py`, `app/assistant.py`, `app/home.py` | see git log |
 
 Branches: `sentinel/spec-NN-...` per spec, stacked. SPEC-06, 09 and 10 share `sentinel/spec-06-09-10-scaffold` (one commit). The stack tip is `sentinel/demo-eval`.
 

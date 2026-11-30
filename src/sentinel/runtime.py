@@ -33,23 +33,32 @@ class Pipeline:
         self._n += 1
         return f"I-{len(self.queue.all()) + 1:04d}"
 
-    def process_thread(self, messages: list[dict]) -> dict:
-        """messages: raw feed messages. Masked here, before anything else sees them."""
+    def analyse_thread(self, messages: list[dict], draft_for=("new_scope",)) -> tuple[dict, float]:
+        """Mask, classify, verify and draft. Does not queue. Returns (graph output, model calls used)."""
         before = self.llm.calls
         thread = [{"masked_text": mask(m["text"]), "source_ref": m["link"]} for m in messages]
-        out = self.graph.invoke({"masked_text": "\n".join(t["masked_text"] for t in thread),
-                                 "source_ref": thread[0]["source_ref"], "thread": thread})
+        text = "\n".join(t["masked_text"] for t in thread)
+        out = self.graph.invoke({"masked_text": text,
+                                 "source_ref": thread[0]["source_ref"], "thread": thread,
+                                 "draft_for": tuple(draft_for)})
         out.setdefault("drafts", [])
-        used = self.llm.calls - before  # CST-10: model calls spent on this thread, shared by its drafts
+        return out, self.llm.calls - before
+
+    def analyse_run(self, run: dict) -> tuple[dict | None, int]:
+        before = self.llm.calls
+        d = self.story_agent.bug_from_run(run)
+        return d, self.llm.calls - before
+
+    def process_thread(self, messages: list[dict]) -> dict:
+        """messages: raw feed messages. Masked here, before anything else sees them."""
+        out, used = self.analyse_thread(messages)  # CST-10: calls shared by the thread's drafts
         for d in out["drafts"]:
             self.queue.add({"item_id": self._item_id(), "kind": "story", "finding": out["verified"], "draft": d,
                             "calls": used / len(out["drafts"])})
         return out
 
     def process_run(self, run: dict) -> dict | None:
-        before = self.llm.calls
-        d = self.story_agent.bug_from_run(run)
+        d, used = self.analyse_run(run)
         if d:
-            self.queue.add({"item_id": self._item_id(), "kind": "bug", "finding": None, "draft": d,
-                            "calls": self.llm.calls - before})
+            self.queue.add({"item_id": self._item_id(), "kind": "bug", "finding": None, "draft": d, "calls": used})
         return d

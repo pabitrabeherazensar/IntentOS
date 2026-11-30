@@ -85,3 +85,7 @@ Each needs a reason, an approver and an end date. The approver is the lead, to c
 - [ ] Poster figures are marked Measured only if they come from this run, otherwise Estimated
 - [ ] Exceptions above are confirmed by the lead
 - [ ] The repo is marked as a template repository, with a README: configure, shadow run, go live
+
+## Added after the one-day scope
+
+- SPEC-12 (chat assistant for PM, PO and BA) was added at the owner's request on 2026-11-30 and approved with its plan. It drafts only; the owner card still approves.

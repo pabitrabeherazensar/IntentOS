@@ -2,6 +2,15 @@
 
 Sentinel watches project inputs (team chat, failed automation runs), checks each item against the contracted baseline (SOW and backlog), and proposes stories, bugs and scope decisions. **An owner approves before anything is created.** This repo is a demo and a template for other teams. It uses synthetic data only.
 
+## For PM, PO and BA (no commands)
+
+Double-click `Start-Sentinel.cmd`. A browser page opens with two pages:
+
+1. **Story and bug assistant.** Enter your name. Pick *New story* and paste a discussion, or *Report a bug* and upload a run result file, a screenshot and a log. Review and edit the draft, then press *Send for approval*.
+2. **Owner approval card.** The owner approves, edits or rejects. Only then is an issue created.
+
+The assistant never creates issues. Text you paste is masked before anything is stored. Until a real model is connected (set `SENTINEL_LLM=github` in `.env`), the page uses a demo model that only understands the demo examples.
+
 ## Run it (no accounts needed)
 
 ```

@@ -12,7 +12,6 @@ from sentinel.guardrails.killswitch import ActionBlocked  # noqa: E402
 from sentinel.executor import WriteBlocked  # noqa: E402
 
 PROJECT = "demo"
-st.set_page_config(page_title="Sentinel owner card", layout="wide")
 st.title("Sentinel: owner approval card")
 
 owner, queue, audit = make_owner(PROJECT)
@@ -31,7 +30,8 @@ if not items:
 for it in items:
     d, f = it["draft"], it.get("finding")
     with st.container(border=True):
-        st.markdown(f"### {d['title']}  \n`{d['kind']}` · {it['item_id']} · labels: {', '.join(d['labels'])}")
+        st.markdown(f"### {d['title']}  \n`{d['kind']}` · {it['item_id']} · labels: {', '.join(d['labels'])}"
+                    + (f" · requested by {it['requested_by']}" if it.get("requested_by") else ""))
         c1, c2 = st.columns(2)
         with c1:
             st.markdown("**Given** " + "; ".join(d["given"]))

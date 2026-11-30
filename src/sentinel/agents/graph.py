@@ -13,6 +13,7 @@ class State(TypedDict, total=False):
     finding: dict
     verified: dict
     drafts: list
+    draft_for: tuple
 
 
 def build_graph(scope_agent, risk_agent, verifier, story_agent):
@@ -30,7 +31,8 @@ def build_graph(scope_agent, risk_agent, verifier, story_agent):
 
     def draft(s: State) -> State:
         f = s["verified"]
-        return {"drafts": story_agent.story_from_thread(s["thread"], f) if f["classification"] == "new_scope" else []}
+        wanted = s.get("draft_for") or ("new_scope",)
+        return {"drafts": story_agent.story_from_thread(s["thread"], f) if f["classification"] in wanted else []}
 
     g = StateGraph(State)
     g.add_node("classify", classify)

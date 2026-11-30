@@ -33,3 +33,28 @@ def make_owner(project="demo"):
     audit = AuditLog(apath)
     queue = Queue(qpath)
     return Owner(queue, Executor(make_tracker(project), audit), project), queue, audit
+
+
+def make_assistant(project="demo", session=None):
+    """Assistant for the chat page. Returns (assistant, queue, audit, offline_model: bool)."""
+    import uuid
+
+    from sentinel.assistant import Assistant
+    from sentinel.llm.fake import FakeLLM
+    from sentinel.llm.scripted import scripted_model
+    from sentinel.runtime import Pipeline, build_llm
+
+    qpath, apath = paths()
+    audit, queue = AuditLog(apath), Queue(qpath)
+    session = session or uuid.uuid4().hex[:8]
+    offline = os.environ.get("SENTINEL_LLM", "scripted") != "github"
+    if offline:
+        real = FakeLLM(reply_fn=scripted_model)
+    else:
+        from sentinel.llm.github_models import GitHubModelsLLM
+        real = GitHubModelsLLM(model=load_project(project).get("llm", {}).get("model", "openai/gpt-4o-mini"))
+    llm = build_llm(real, project, f"chat-{session}", audit)
+    data = ROOT / "data" / "synthetic"
+    pipe = Pipeline(llm, project, audit, queue, data, evidence_dir=ROOT / "audit" / "evidence")
+    return Assistant(pipe, queue, audit, project, evidence_dir=ROOT / "audit" / "evidence", session=session), \
+        queue, audit, offline
