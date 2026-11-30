@@ -39,7 +39,7 @@ Synthetic data (`1106aad`), orchestrator, LangGraph wiring, GitHub adapters (`a2
 - **SDD-6 branch names and PRs:** branches are `sentinel/spec-NN-name`, not `sentinel/<story-id>-<short-name>`, and no pull request exists, so no PR links a spec yet.
 - **Fresh session per spec:** all specs were built in one session. Logged as EXC-6, lead to confirm.
 - **SDD-4 task note and credit quote (CST-1):** no separate per-task note or credit quote was written. Acceptance criteria are the spec's own Given / When / Then lines.
-- **CST-10 metric not wired:** `BudgetedLLM.record_approved` exists and is tested, but the approve flow and demo never call it, so calls per approved story or bug are not recorded in a real run.
+- **CST-10 metric:** wired in a follow-up commit: the pipeline records model calls per queued item, and approval writes a `cost_recorded` audit entry per approved story or bug (`tests/test_spec10_cost_metric.py`). Calls are shared across drafts from one thread. Tokens and credits are not priced, only calls.
 - **SPEC-03 and SPEC-01 on a real model:** their tests use a fake LLM. Model quality is unmeasured until `py -m sentinel.eval --live` runs. GitHub Models was blocked by the network when tried.
 - **Live proof:** the sandbox tracker path (story, bug, duplicate block, kill switch, audit trail) ran against a real sandbox repo with the scripted model. The duplicate check needed a fix after the first live run (issue list lag), see `5232381`.
 - **Exceptions awaiting the lead:** EXC-1 to EXC-4, EXC-6 and EXC-7 in `docs/one-day-build.md`.

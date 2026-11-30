@@ -9,11 +9,14 @@ class Owner:
         self.queue, self.executor, self.project = queue, executor, project
 
     def approve(self, item_id: str, approver: str, edits: dict | None = None) -> Result:
-        draft = copy.deepcopy(self.queue.get(item_id)["draft"])
+        item = self.queue.get(item_id)
+        draft = copy.deepcopy(item["draft"])
         if edits:
             draft.update(edits)
         result = self.executor.approve(draft, approver=approver, project=self.project, edited=bool(edits))
         self.queue.mark(item_id, "approved" if result.status == "created" else "duplicate", result.issue_id)
+        if result.status == "created" and "calls" in item:
+            self.executor.record_cost(self.project, draft["draft_id"], draft["kind"], item["calls"])
         return result
 
     def reject(self, item_id: str, approver: str) -> None:

@@ -62,6 +62,11 @@ class Executor:
                            issue_id=issue_id, output=draft["title"], input=draft["source_refs"])
         return Result("created", issue_id)
 
+    def record_cost(self, project: str, draft_id: str, kind: str, calls: float) -> None:
+        """CST-10: model calls spent per approved story or bug. Audit only, no tracker write."""
+        self._audit.append(spec="SPEC-10", project=project, draft_id=draft_id, action="cost_recorded",
+                           kind=kind, calls=calls)
+
     def comment(self, issue_id: str, body: str, project: str) -> None:
         check(project, tier=1, audit=self._audit, config_dir=self._cfg, issue_id=issue_id)
         self._tracker.add_comment(issue_id, body)

@@ -35,16 +35,21 @@ class Pipeline:
 
     def process_thread(self, messages: list[dict]) -> dict:
         """messages: raw feed messages. Masked here, before anything else sees them."""
+        before = self.llm.calls
         thread = [{"masked_text": mask(m["text"]), "source_ref": m["link"]} for m in messages]
         out = self.graph.invoke({"masked_text": "\n".join(t["masked_text"] for t in thread),
                                  "source_ref": thread[0]["source_ref"], "thread": thread})
         out.setdefault("drafts", [])
+        used = self.llm.calls - before  # CST-10: model calls spent on this thread, shared by its drafts
         for d in out["drafts"]:
-            self.queue.add({"item_id": self._item_id(), "kind": "story", "finding": out["verified"], "draft": d})
+            self.queue.add({"item_id": self._item_id(), "kind": "story", "finding": out["verified"], "draft": d,
+                            "calls": used / len(out["drafts"])})
         return out
 
     def process_run(self, run: dict) -> dict | None:
+        before = self.llm.calls
         d = self.story_agent.bug_from_run(run)
         if d:
-            self.queue.add({"item_id": self._item_id(), "kind": "bug", "finding": None, "draft": d})
+            self.queue.add({"item_id": self._item_id(), "kind": "bug", "finding": None, "draft": d,
+                            "calls": self.llm.calls - before})
         return d
