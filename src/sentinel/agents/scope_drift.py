@@ -1,10 +1,10 @@
 """Scope-drift agent (SPEC-03): classify one masked request against retrieved SOW clauses."""
 import itertools
-import json
 from datetime import datetime, timezone
 
+from sentinel.agents.common import ModelOutputInvalid, ask_json
 from sentinel.context.retrieval import Retriever
-from sentinel.guardrails.schema_check import SchemaError, validate
+from sentinel.guardrails.schema_check import validate
 
 _ids = itertools.count(1)
 
@@ -39,17 +39,10 @@ class ScopeDriftAgent:
             self.audit.append(spec="SPEC-03", project=self.project_id, **f)
 
     def _ask(self, prompt):
-        last = None
-        for _ in range(2):  # one retry, then reject (AGT-1, CST-7)
-            raw = self.llm.complete(prompt)
-            raw = getattr(raw, "text", raw)  # BudgetedLLM returns str, bare clients LLMResult
-            try:
-                out = json.loads(raw)
-                validate(out, "model-classification.v1.json")
-                return out
-            except (json.JSONDecodeError, SchemaError) as e:
-                last = e
-        raise FindingRejected(f"invalid model output after retry: {last}")
+        try:
+            return ask_json(self.llm, prompt, "model-classification.v1.json")
+        except ModelOutputInvalid as e:
+            raise FindingRejected(str(e)) from e
 
     def run(self, masked_text: str, source_ref: str) -> dict:
         clauses = self.retriever.top_k(masked_text, self.top_k)
