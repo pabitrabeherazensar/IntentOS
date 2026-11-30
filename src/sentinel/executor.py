@@ -53,7 +53,7 @@ class Executor:
             self._block(project, draft_id, "no recorded approval")
         existing = self._tracker.find_by_dedupe_key(draft["dedupe_key"])  # ACT-6
         if existing:
-            self._audit.append(spec="SPEC-05", project=project, draft_id=draft_id, action="duplicate",
+            self._audit.append(spec="SPEC-08", project=project, draft_id=draft_id, action="duplicate",
                                issue_id=existing, decision={"by": a["approver"]})
             return Result("duplicate", existing)
         issue_id = self._tracker.create_issue(render_issue(draft))
