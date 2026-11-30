@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sentinel/model-classification.v1.json",
+  "title": "Scope-drift model output v1",
+  "description": "What the model must return for one request. Unknown fields are rejected. Rules: AGT-1, AGT-4, EVD-1, EVD-7.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["classification", "baseline_refs", "confidence"],
+  "properties": {
+    "classification": { "enum": ["in_scope", "clarification", "new_scope"] },
+    "baseline_refs": { "type": "array", "items": { "type": "string", "pattern": "^C-[0-9]{2}$" } },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "open_question": { "type": ["string", "null"] }
+  }
+}
