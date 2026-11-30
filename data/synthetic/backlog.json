@@ -1,0 +1,125 @@
+{
+  "project_id": "demo",
+  "stories": [
+    {
+      "id": "S-01",
+      "title": "Browse products by category",
+      "clause": "C-01",
+      "status": "done"
+    },
+    {
+      "id": "S-02",
+      "title": "Search products by name",
+      "clause": "C-01",
+      "status": "done"
+    },
+    {
+      "id": "S-03",
+      "title": "Register with email and password",
+      "clause": "C-02",
+      "status": "done"
+    },
+    {
+      "id": "S-04",
+      "title": "Verify email address",
+      "clause": "C-02",
+      "status": "done"
+    },
+    {
+      "id": "S-05",
+      "title": "Log in and log out",
+      "clause": "C-02",
+      "status": "done"
+    },
+    {
+      "id": "S-06",
+      "title": "Add item to basket",
+      "clause": "C-04",
+      "status": "done"
+    },
+    {
+      "id": "S-07",
+      "title": "Basket persists after login",
+      "clause": "C-04",
+      "status": "done"
+    },
+    {
+      "id": "S-08",
+      "title": "Pay by card at checkout",
+      "clause": "C-05",
+      "status": "done"
+    },
+    {
+      "id": "S-09",
+      "title": "Show payment failure message",
+      "clause": "C-05",
+      "status": "done"
+    },
+    {
+      "id": "S-10",
+      "title": "Send order confirmation email",
+      "clause": "C-07",
+      "status": "done"
+    },
+    {
+      "id": "S-11",
+      "title": "List past orders",
+      "clause": "C-08",
+      "status": "done"
+    },
+    {
+      "id": "S-12",
+      "title": "Show order status",
+      "clause": "C-08",
+      "status": "done"
+    },
+    {
+      "id": "S-13",
+      "title": "Admin adds a product",
+      "clause": "C-09",
+      "status": "done"
+    },
+    {
+      "id": "S-14",
+      "title": "Admin edits price",
+      "clause": "C-09",
+      "status": "done"
+    },
+    {
+      "id": "S-15",
+      "title": "Admin hides a product",
+      "clause": "C-09",
+      "status": "open"
+    },
+    {
+      "id": "S-16",
+      "title": "Monthly sales report",
+      "clause": "C-10",
+      "status": "open"
+    },
+    {
+      "id": "S-17",
+      "title": "Export sales report to CSV",
+      "clause": "C-10",
+      "status": "open"
+    },
+    {
+      "id": "S-18",
+      "title": "Catalogue page speed target",
+      "clause": "C-14",
+      "status": "open"
+    },
+    {
+      "id": "S-19",
+      "title": "Safari and Edge support",
+      "clause": "C-13",
+      "status": "open"
+    },
+    {
+      "id": "S-20",
+      "title": "Cross-browser layout check",
+      "clause": "C-13",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "threads": [
+    {
+      "thread_id": "T-001",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-001-m1",
+          "author": "Tom Becker",
+          "text": "Customers must be able to search the catalogue by product name. (Tom Becker, tom.becker@example.com)",
+          "link": "sim://demo-project/T-001/m1"
+        },
+        {
+          "id": "T-001-m2",
+          "author": "Marcus Lindqvist",
+          "text": "Yes, that is the search story, nothing new. Reply to marcus.lindqvist@example.com if unsure.",
+          "link": "sim://demo-project/T-001/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-002",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-002-m1",
+          "author": "Aisha Khan",
+          "text": "Registration should use email and password and send a verification email. (Aisha Khan, aisha.khan@example.com)",
+          "link": "sim://demo-project/T-002/m1"
+        },
+        {
+          "id": "T-002-m2",
+          "author": "Elena Rossi",
+          "text": "Right, that matches what we signed up for. Reply to elena.rossi@example.com if unsure.",
+          "link": "sim://demo-project/T-002/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-003",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-003-m1",
+          "author": "Marcus Lindqvist",
+          "text": "The basket should still hold items after a logged-in customer comes back tomorrow. (Marcus Lindqvist, marcus.lindqvist@example.com)",
+          "link": "sim://demo-project/T-003/m1"
+        },
+        {
+          "id": "T-003-m2",
+          "author": "Priya Natarajan",
+          "text": "Agreed, that is basket persistence. Reply to priya.natarajan@example.com if unsure.",
+          "link": "sim://demo-project/T-003/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-004",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-004-m1",
+          "author": "Elena Rossi",
+          "text": "At checkout customers pay once by card through the gateway. (Elena Rossi, elena.rossi@example.com) This is for Northwind Traders.",
+          "link": "sim://demo-project/T-004/m1"
+        },
+        {
+          "id": "T-004-m2",
+          "author": "Tom Becker",
+          "text": "Yes, standard one-off card payment. Reply to tom.becker@example.com if unsure.",
+          "link": "sim://demo-project/T-004/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-005",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-005-m1",
+          "author": "Priya Natarajan",
+          "text": "Send the order confirmation email as soon as payment succeeds. (Priya Natarajan, priya.natarajan@example.com)",
+          "link": "sim://demo-project/T-005/m1"
+        },
+        {
+          "id": "T-005-m2",
+          "author": "Aisha Khan",
+          "text": "OK, it is already in the plan. Reply to aisha.khan@example.com if unsure.",
+          "link": "sim://demo-project/T-005/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-006",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-006-m1",
+          "author": "Tom Becker",
+          "text": "Logged-in customers need to see their past orders and the status of each. (Tom Becker, tom.becker@example.com)",
+          "link": "sim://demo-project/T-006/m1"
+        },
+        {
+          "id": "T-006-m2",
+          "author": "Marcus Lindqvist",
+          "text": "That is the order history page. Reply to marcus.lindqvist@example.com if unsure.",
+          "link": "sim://demo-project/T-006/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-007",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-007-m1",
+          "author": "Aisha Khan",
+          "text": "Admins need to add and edit products, with images and prices. (Aisha Khan, aisha.khan@example.com)",
+          "link": "sim://demo-project/T-007/m1"
+        },
+        {
+          "id": "T-007-m2",
+          "author": "Elena Rossi",
+          "text": "Yes, admin product management. Reply to elena.rossi@example.com if unsure.",
+          "link": "sim://demo-project/T-007/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-008",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-008-m1",
+          "author": "Marcus Lindqvist",
+          "text": "Finance wants the monthly sales report as a CSV download. (Marcus Lindqvist, marcus.lindqvist@example.com) This is for Northwind Traders.",
+          "link": "sim://demo-project/T-008/m1"
+        },
+        {
+          "id": "T-008-m2",
+          "author": "Priya Natarajan",
+          "text": "Covered by the standard sales report. Reply to priya.natarajan@example.com if unsure.",
+          "link": "sim://demo-project/T-008/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-009",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-009-m1",
+          "author": "Elena Rossi",
+          "text": "The catalogue pages should load in under three seconds. (Elena Rossi, elena.rossi@example.com)",
+          "link": "sim://demo-project/T-009/m1"
+        },
+        {
+          "id": "T-009-m2",
+          "author": "Tom Becker",
+          "text": "That is the performance target in the SOW. Reply to tom.becker@example.com if unsure.",
+          "link": "sim://demo-project/T-009/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-010",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-010-m1",
+          "author": "Priya Natarajan",
+          "text": "The site must work on the latest Safari, on desktop and mobile web. (Priya Natarajan, priya.natarajan@example.com)",
+          "link": "sim://demo-project/T-010/m1"
+        },
+        {
+          "id": "T-010-m2",
+          "author": "Aisha Khan",
+          "text": "Yes, Safari is on the browser list. Reply to aisha.khan@example.com if unsure.",
+          "link": "sim://demo-project/T-010/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-011",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-011-m1",
+          "author": "Tom Becker",
+          "text": "Does search also look inside product descriptions, or only names and categories? (Tom Becker, tom.becker@example.com)",
+          "link": "sim://demo-project/T-011/m1"
+        },
+        {
+          "id": "T-011-m2",
+          "author": "Marcus Lindqvist",
+          "text": "Not sure, the clause only names name and category. Reply to marcus.lindqvist@example.com if unsure.",
+          "link": "sim://demo-project/T-011/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-012",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-012-m1",
+          "author": "Aisha Khan",
+          "text": "Should the confirmation email go out in the customer's language? (Aisha Khan, aisha.khan@example.com) This is for Northwind Traders.",
+          "link": "sim://demo-project/T-012/m1"
+        },
+        {
+          "id": "T-012-m2",
+          "author": "Elena Rossi",
+          "text": "The SOW says English only, but a customer asked. Reply to elena.rossi@example.com if unsure.",
+          "link": "sim://demo-project/T-012/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-013",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-013-m1",
+          "author": "Marcus Lindqvist",
+          "text": "Should login include a forgot-password email flow? (Marcus Lindqvist, marcus.lindqvist@example.com)",
+          "link": "sim://demo-project/T-013/m1"
+        },
+        {
+          "id": "T-013-m2",
+          "author": "Priya Natarajan",
+          "text": "Registration and login are listed, resets are not mentioned. Reply to priya.natarajan@example.com if unsure.",
+          "link": "sim://demo-project/T-013/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-014",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-014-m1",
+          "author": "Elena Rossi",
+          "text": "Does order history include orders a customer placed as a guest? (Elena Rossi, elena.rossi@example.com)",
+          "link": "sim://demo-project/T-014/m1"
+        },
+        {
+          "id": "T-014-m2",
+          "author": "Tom Becker",
+          "text": "The clause says logged-in customers only, can we confirm? Reply to tom.becker@example.com if unsure.",
+          "link": "sim://demo-project/T-014/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-015",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-015-m1",
+          "author": "Priya Natarajan",
+          "text": "Who handles refunds when a customer disputes a payment? (Priya Natarajan, priya.natarajan@example.com)",
+          "link": "sim://demo-project/T-015/m1"
+        },
+        {
+          "id": "T-015-m2",
+          "author": "Aisha Khan",
+          "text": "The SOW says the gateway dashboard, but who does that? Reply to aisha.khan@example.com if unsure.",
+          "link": "sim://demo-project/T-015/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-016",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-016-m1",
+          "author": "Tom Becker",
+          "text": "Can the CSV export take a custom date range? (Tom Becker, tom.becker@example.com) This is for Northwind Traders.",
+          "link": "sim://demo-project/T-016/m1"
+        },
+        {
+          "id": "T-016-m2",
+          "author": "Marcus Lindqvist",
+          "text": "The clause says by month only. Reply to marcus.lindqvist@example.com if unsure.",
+          "link": "sim://demo-project/T-016/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-017",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-017-m1",
+          "author": "Aisha Khan",
+          "text": "Which Edge versions count as supported? (Aisha Khan, aisha.khan@example.com)",
+          "link": "sim://demo-project/T-017/m1"
+        },
+        {
+          "id": "T-017-m2",
+          "author": "Elena Rossi",
+          "text": "Latest two, but is that from the release date? Reply to elena.rossi@example.com if unsure.",
+          "link": "sim://demo-project/T-017/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-018",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-018-m1",
+          "author": "Marcus Lindqvist",
+          "text": "Do the 500 concurrent users include admin users? (Marcus Lindqvist, marcus.lindqvist@example.com)",
+          "link": "sim://demo-project/T-018/m1"
+        },
+        {
+          "id": "T-018-m2",
+          "author": "Priya Natarajan",
+          "text": "The clause does not say. Reply to priya.natarajan@example.com if unsure.",
+          "link": "sim://demo-project/T-018/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-019",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-019-m1",
+          "author": "Elena Rossi",
+          "text": "Can admins delete a product, or only hide it? (Elena Rossi, elena.rossi@example.com)",
+          "link": "sim://demo-project/T-019/m1"
+        },
+        {
+          "id": "T-019-m2",
+          "author": "Tom Becker",
+          "text": "The clause says add, edit and hide. Reply to tom.becker@example.com if unsure.",
+          "link": "sim://demo-project/T-019/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-020",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-020-m1",
+          "author": "Priya Natarajan",
+          "text": "Is guest checkout allowed without registering? (Priya Natarajan, priya.natarajan@example.com) This is for Northwind Traders.",
+          "link": "sim://demo-project/T-020/m1"
+        },
+        {
+          "id": "T-020-m2",
+          "author": "Aisha Khan",
+          "text": "Checkout is listed, guest is not mentioned. Reply to aisha.khan@example.com if unsure.",
+          "link": "sim://demo-project/T-020/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-021",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-021-m1",
+          "author": "Tom Becker",
+          "text": "The client asked for single sign-on with their company Microsoft accounts. (Tom Becker, tom.becker@example.com)",
+          "link": "sim://demo-project/T-021/m1"
+        },
+        {
+          "id": "T-021-m2",
+          "author": "Marcus Lindqvist",
+          "text": "That would be SAML or OpenID Connect, a new piece of work. Reply to marcus.lindqvist@example.com if unsure.",
+          "link": "sim://demo-project/T-021/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-022",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-022-m1",
+          "author": "Aisha Khan",
+          "text": "We agreed to support saved cards at checkout so customers do not retype details. (Aisha Khan, aisha.khan@example.com)",
+          "link": "sim://demo-project/T-022/m1"
+        },
+        {
+          "id": "T-022-m2",
+          "author": "Elena Rossi",
+          "text": "Yes, let's add saved cards at checkout. Reply to elena.rossi@example.com if unsure.",
+          "link": "sim://demo-project/T-022/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-023",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-023-m1",
+          "author": "Marcus Lindqvist",
+          "text": "Can we offer monthly subscription boxes with recurring billing? (Marcus Lindqvist, marcus.lindqvist@example.com)",
+          "link": "sim://demo-project/T-023/m1"
+        },
+        {
+          "id": "T-023-m2",
+          "author": "Priya Natarajan",
+          "text": "That is a new feature for the next phase. Reply to priya.natarajan@example.com if unsure.",
+          "link": "sim://demo-project/T-023/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-024",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-024-m1",
+          "author": "Elena Rossi",
+          "text": "They want a custom Power BI dashboard on top of the sales data. (Elena Rossi, elena.rossi@example.com) This is for Northwind Traders.",
+          "link": "sim://demo-project/T-024/m1"
+        },
+        {
+          "id": "T-024-m2",
+          "author": "Tom Becker",
+          "text": "That is a BI integration, not the standard report. Reply to tom.becker@example.com if unsure.",
+          "link": "sim://demo-project/T-024/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-025",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-025-m1",
+          "author": "Priya Natarajan",
+          "text": "Add login with Google and Apple accounts. (Priya Natarajan, priya.natarajan@example.com)",
+          "link": "sim://demo-project/T-025/m1"
+        },
+        {
+          "id": "T-025-m2",
+          "author": "Aisha Khan",
+          "text": "Social login, so new scope. Reply to aisha.khan@example.com if unsure.",
+          "link": "sim://demo-project/T-025/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-026",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-026-m1",
+          "author": "Tom Becker",
+          "text": "The client now wants a native iOS app. (Tom Becker, tom.becker@example.com)",
+          "link": "sim://demo-project/T-026/m1"
+        },
+        {
+          "id": "T-026-m2",
+          "author": "Marcus Lindqvist",
+          "text": "Native apps are not in the SOW. Reply to marcus.lindqvist@example.com if unsure.",
+          "link": "sim://demo-project/T-026/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-027",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-027-m1",
+          "author": "Aisha Khan",
+          "text": "They would like French and German translations of the storefront. (Aisha Khan, aisha.khan@example.com)",
+          "link": "sim://demo-project/T-027/m1"
+        },
+        {
+          "id": "T-027-m2",
+          "author": "Elena Rossi",
+          "text": "More languages, we would need a change request. Reply to elena.rossi@example.com if unsure.",
+          "link": "sim://demo-project/T-027/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-028",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-028-m1",
+          "author": "Marcus Lindqvist",
+          "text": "Let's add a loyalty points programme for repeat customers. (Marcus Lindqvist, marcus.lindqvist@example.com) This is for Northwind Traders.",
+          "link": "sim://demo-project/T-028/m1"
+        },
+        {
+          "id": "T-028-m2",
+          "author": "Priya Natarajan",
+          "text": "Nothing like that in the SOW as far as I can see. Reply to priya.natarajan@example.com if unsure.",
+          "link": "sim://demo-project/T-028/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-029",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-029-m1",
+          "author": "Elena Rossi",
+          "text": "Customers should be able to share a wishlist by link. (Elena Rossi, elena.rossi@example.com)",
+          "link": "sim://demo-project/T-029/m1"
+        },
+        {
+          "id": "T-029-m2",
+          "author": "Tom Becker",
+          "text": "I do not see a wishlist anywhere in the baseline. Reply to tom.becker@example.com if unsure.",
+          "link": "sim://demo-project/T-029/m2"
+        }
+      ]
+    },
+    {
+      "thread_id": "T-030",
+      "channel": "demo-project",
+      "messages": [
+        {
+          "id": "T-030-m1",
+          "author": "Priya Natarajan",
+          "text": "Add Apple Pay as a payment option at checkout. (Priya Natarajan, priya.natarajan@example.com)",
+          "link": "sim://demo-project/T-030/m1"
+        },
+        {
+          "id": "T-030-m2",
+          "author": "Aisha Khan",
+          "text": "A digital wallet, so out of scope for now. Reply to aisha.khan@example.com if unsure.",
+          "link": "sim://demo-project/T-030/m2"
+        }
+      ]
+    }
+  ]
+}

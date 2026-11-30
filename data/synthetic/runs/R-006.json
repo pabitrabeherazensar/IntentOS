@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-006",
+  "test_id": "TC-ADMIN-06",
+  "spec_ref": "S-14",
+  "environment": "chrome-latest, staging, data set A",
+  "status": "failed",
+  "steps": [
+    "Log in as admin",
+    "Open a product",
+    "Change the price to 19.99",
+    "Save"
+  ],
+  "started_at": "2026-11-29T09:00:00Z",
+  "failed_step": 4,
+  "expected": "The new price 19.99 is shown on the product page",
+  "actual": "The old price 24.99 is still shown",
+  "screenshot": "data/synthetic/runs/screenshots/R-006.png",
+  "log": "data/synthetic/runs/logs/R-006.log"
+}

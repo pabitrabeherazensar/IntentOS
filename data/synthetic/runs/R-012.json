@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-012",
+  "test_id": "TC-EMAIL-12",
+  "spec_ref": "S-10",
+  "environment": "chrome-latest, staging, data set B",
+  "status": "passed",
+  "steps": [
+    "Complete a test order",
+    "Check the mailbox",
+    "Open the confirmation email"
+  ],
+  "started_at": "2026-11-29T09:00:00Z"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-009",
+  "test_id": "TC-SEARCH-09",
+  "spec_ref": "S-02",
+  "environment": "chrome-latest, staging, data set A",
+  "status": "passed",
+  "steps": [
+    "Open the catalogue",
+    "Search for mug",
+    "Check results"
+  ],
+  "started_at": "2026-11-29T09:00:00Z"
+}

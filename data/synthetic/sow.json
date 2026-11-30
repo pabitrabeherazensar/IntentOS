@@ -1,0 +1,95 @@
+{
+  "project_id": "demo",
+  "clauses": [
+    {
+      "id": "C-01",
+      "kind": "inclusion",
+      "title": "Catalogue browsing and search",
+      "text": "The storefront lists products by category and supports search by product name and category."
+    },
+    {
+      "id": "C-02",
+      "kind": "inclusion",
+      "title": "Registration and login",
+      "text": "Customers register and log in with an email address and password. Email verification is included."
+    },
+    {
+      "id": "C-03",
+      "kind": "exclusion",
+      "title": "Single sign-on and social login",
+      "text": "Single sign-on (SAML, OpenID Connect) and social login are out of scope."
+    },
+    {
+      "id": "C-04",
+      "kind": "inclusion",
+      "title": "Shopping basket",
+      "text": "A basket holds items for the session and persists for logged-in customers."
+    },
+    {
+      "id": "C-05",
+      "kind": "inclusion",
+      "title": "Checkout with one-off card payment",
+      "text": "Checkout takes one-off card payments through the approved payment gateway. Refunds are handled in the gateway dashboard."
+    },
+    {
+      "id": "C-06",
+      "kind": "exclusion",
+      "title": "Saved cards, wallets, subscriptions",
+      "text": "Saved cards, digital wallets and recurring or subscription payments are out of scope."
+    },
+    {
+      "id": "C-07",
+      "kind": "inclusion",
+      "title": "Order confirmation email",
+      "text": "An order confirmation email is sent after successful payment."
+    },
+    {
+      "id": "C-08",
+      "kind": "inclusion",
+      "title": "Order history",
+      "text": "Logged-in customers see a list of their past orders and each order status."
+    },
+    {
+      "id": "C-09",
+      "kind": "inclusion",
+      "title": "Admin product management",
+      "text": "Administrators add, edit and hide products, including images and prices."
+    },
+    {
+      "id": "C-10",
+      "kind": "inclusion",
+      "title": "Standard sales report",
+      "text": "One standard sales report by month, exportable to CSV."
+    },
+    {
+      "id": "C-11",
+      "kind": "exclusion",
+      "title": "Custom dashboards and BI",
+      "text": "Custom dashboards and integrations with business intelligence tools are out of scope."
+    },
+    {
+      "id": "C-12",
+      "kind": "inclusion",
+      "title": "Language",
+      "text": "The storefront and emails are in English only. Other languages are out of scope."
+    },
+    {
+      "id": "C-13",
+      "kind": "inclusion",
+      "title": "Browser support",
+      "text": "Latest two versions of Chrome, Edge, Safari and Firefox on desktop and mobile web. Native mobile apps are out of scope."
+    },
+    {
+      "id": "C-14",
+      "kind": "inclusion",
+      "title": "Performance",
+      "text": "Catalogue pages load in under 3 seconds at 500 concurrent users."
+    },
+    {
+      "id": "C-15",
+      "kind": "inclusion",
+      "title": "Change control",
+      "text": "Work outside this SOW needs a written change request approved by both parties."
+    }
+  ]
+}

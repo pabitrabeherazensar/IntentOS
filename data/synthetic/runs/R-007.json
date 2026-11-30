@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-007",
+  "test_id": "TC-REPORT-07",
+  "spec_ref": "S-17",
+  "environment": "firefox-latest, staging, data set A",
+  "status": "failed",
+  "steps": [
+    "Log in as admin",
+    "Open the sales report",
+    "Click Export to CSV"
+  ],
+  "started_at": "2026-11-29T09:00:00Z",
+  "failed_step": 3,
+  "expected": "A CSV file downloads",
+  "actual": "No file downloads",
+  "screenshot": "data/synthetic/runs/screenshots/R-007.png",
+  "log": "data/synthetic/runs/logs/R-007.log"
+}

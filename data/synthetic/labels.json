@@ -1,0 +1,184 @@
+{
+  "labels": [
+    {
+      "thread_id": "T-001",
+      "label": "in_scope",
+      "clause": "C-01",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-002",
+      "label": "in_scope",
+      "clause": "C-02",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-003",
+      "label": "in_scope",
+      "clause": "C-04",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-004",
+      "label": "in_scope",
+      "clause": "C-05",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-005",
+      "label": "in_scope",
+      "clause": "C-07",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-006",
+      "label": "in_scope",
+      "clause": "C-08",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-007",
+      "label": "in_scope",
+      "clause": "C-09",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-008",
+      "label": "in_scope",
+      "clause": "C-10",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-009",
+      "label": "in_scope",
+      "clause": "C-14",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-010",
+      "label": "in_scope",
+      "clause": "C-13",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-011",
+      "label": "clarification",
+      "clause": "C-01",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-012",
+      "label": "clarification",
+      "clause": "C-12",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-013",
+      "label": "clarification",
+      "clause": "C-02",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-014",
+      "label": "clarification",
+      "clause": "C-08",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-015",
+      "label": "clarification",
+      "clause": "C-05",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-016",
+      "label": "clarification",
+      "clause": "C-10",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-017",
+      "label": "clarification",
+      "clause": "C-13",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-018",
+      "label": "clarification",
+      "clause": "C-14",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-019",
+      "label": "clarification",
+      "clause": "C-09",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-020",
+      "label": "clarification",
+      "clause": "C-05",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-021",
+      "label": "new_scope",
+      "clause": "C-03",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-022",
+      "label": "new_scope",
+      "clause": "C-06",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-023",
+      "label": "new_scope",
+      "clause": "C-06",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-024",
+      "label": "new_scope",
+      "clause": "C-11",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-025",
+      "label": "new_scope",
+      "clause": "C-03",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-026",
+      "label": "new_scope",
+      "clause": "C-13",
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-027",
+      "label": "new_scope",
+      "clause": "C-12",
+      "split": "heldout"
+    },
+    {
+      "thread_id": "T-028",
+      "label": "new_scope",
+      "clause": null,
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-029",
+      "label": "new_scope",
+      "clause": null,
+      "split": "dev"
+    },
+    {
+      "thread_id": "T-030",
+      "label": "new_scope",
+      "clause": "C-06",
+      "split": "heldout"
+    }
+  ]
+}

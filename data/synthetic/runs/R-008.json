@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-008",
+  "test_id": "TC-PROMO-08",
+  "spec_ref": null,
+  "environment": "chrome-latest, staging, data set B",
+  "status": "failed",
+  "steps": [
+    "Add an item to the basket",
+    "Enter promo code SPRING10 at checkout"
+  ],
+  "started_at": "2026-11-29T09:00:00Z",
+  "failed_step": 2,
+  "expected": "The discount is applied",
+  "actual": "Promo code field says 'Invalid code'",
+  "screenshot": "data/synthetic/runs/screenshots/R-008.png",
+  "log": "data/synthetic/runs/logs/R-008.log"
+}

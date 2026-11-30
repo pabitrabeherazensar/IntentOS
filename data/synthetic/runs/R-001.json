@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-001",
+  "test_id": "TC-LOGIN-01",
+  "spec_ref": "S-05",
+  "environment": "chrome-latest, staging, data set A",
+  "status": "failed",
+  "steps": [
+    "Open the login page",
+    "Enter a valid email and password",
+    "Click Log in"
+  ],
+  "started_at": "2026-11-29T09:00:00Z",
+  "failed_step": 3,
+  "expected": "Customer lands on the account page",
+  "actual": "Page shows 'Something went wrong' and stays on login",
+  "screenshot": "data/synthetic/runs/screenshots/R-001.png",
+  "log": "data/synthetic/runs/logs/R-001.log"
+}

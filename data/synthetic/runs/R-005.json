@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-005",
+  "test_id": "TC-ORDER-05",
+  "spec_ref": "S-12",
+  "environment": "safari-latest, staging, data set A",
+  "status": "failed",
+  "steps": [
+    "Log in",
+    "Open order history",
+    "Open the latest order"
+  ],
+  "started_at": "2026-11-29T09:00:00Z",
+  "failed_step": 3,
+  "expected": "Order status shows Shipped",
+  "actual": "Order status shows undefined",
+  "screenshot": "data/synthetic/runs/screenshots/R-005.png",
+  "log": "data/synthetic/runs/logs/R-005.log"
+}

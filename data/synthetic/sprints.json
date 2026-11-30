@@ -1,0 +1,178 @@
+{
+  "sprints": [
+    {
+      "id": "SP-1",
+      "items": [
+        {
+          "id": "SP1-01",
+          "title": "Category list page",
+          "area": "catalogue",
+          "cycle_days": 3
+        },
+        {
+          "id": "SP1-02",
+          "title": "Search by name",
+          "area": "catalogue",
+          "cycle_days": 4
+        },
+        {
+          "id": "SP1-03",
+          "title": "Registration form",
+          "area": "auth",
+          "cycle_days": 3
+        },
+        {
+          "id": "SP1-04",
+          "title": "Login form",
+          "area": "auth",
+          "cycle_days": 2
+        }
+      ]
+    },
+    {
+      "id": "SP-2",
+      "items": [
+        {
+          "id": "SP2-01",
+          "title": "Email verification",
+          "area": "auth",
+          "cycle_days": 4
+        },
+        {
+          "id": "SP2-02",
+          "title": "Basket add and remove",
+          "area": "basket",
+          "cycle_days": 3
+        },
+        {
+          "id": "SP2-03",
+          "title": "Basket persistence",
+          "area": "basket",
+          "cycle_days": 5
+        },
+        {
+          "id": "SP2-04",
+          "title": "Product detail page",
+          "area": "catalogue",
+          "cycle_days": 3
+        }
+      ]
+    },
+    {
+      "id": "SP-3",
+      "items": [
+        {
+          "id": "SP3-01",
+          "title": "Gateway integration",
+          "area": "payments",
+          "cycle_days": 8
+        },
+        {
+          "id": "SP3-02",
+          "title": "Payment error handling",
+          "area": "payments",
+          "cycle_days": 4
+        },
+        {
+          "id": "SP3-03",
+          "title": "Checkout form",
+          "area": "payments",
+          "cycle_days": 5
+        },
+        {
+          "id": "SP3-04",
+          "title": "Password policy",
+          "area": "auth",
+          "cycle_days": 2
+        }
+      ]
+    },
+    {
+      "id": "SP-4",
+      "items": [
+        {
+          "id": "SP4-01",
+          "title": "Confirmation email template",
+          "area": "email",
+          "cycle_days": 3
+        },
+        {
+          "id": "SP4-02",
+          "title": "Order list",
+          "area": "orders",
+          "cycle_days": 4
+        },
+        {
+          "id": "SP4-03",
+          "title": "Order status",
+          "area": "orders",
+          "cycle_days": 3
+        },
+        {
+          "id": "SP4-04",
+          "title": "Admin add product",
+          "area": "admin",
+          "cycle_days": 5
+        }
+      ]
+    },
+    {
+      "id": "SP-5",
+      "items": [
+        {
+          "id": "SP5-01",
+          "title": "Admin edit price",
+          "area": "admin",
+          "cycle_days": 2
+        },
+        {
+          "id": "SP5-02",
+          "title": "Admin hide product",
+          "area": "admin",
+          "cycle_days": 2
+        },
+        {
+          "id": "SP5-03",
+          "title": "Monthly report",
+          "area": "reports",
+          "cycle_days": 6
+        },
+        {
+          "id": "SP5-04",
+          "title": "CSV export",
+          "area": "reports",
+          "cycle_days": 3
+        }
+      ]
+    },
+    {
+      "id": "SP-6",
+      "items": [
+        {
+          "id": "SP6-01",
+          "title": "Safari fixes",
+          "area": "browser",
+          "cycle_days": 4
+        },
+        {
+          "id": "SP6-02",
+          "title": "Edge fixes",
+          "area": "browser",
+          "cycle_days": 3
+        },
+        {
+          "id": "SP6-03",
+          "title": "Load test",
+          "area": "performance",
+          "cycle_days": 6
+        },
+        {
+          "id": "SP6-04",
+          "title": "Page speed tuning",
+          "area": "performance",
+          "cycle_days": 5
+        }
+      ]
+    }
+  ]
+}

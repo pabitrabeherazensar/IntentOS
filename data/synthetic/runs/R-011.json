@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-011",
+  "test_id": "TC-BROWSE-11",
+  "spec_ref": "S-01",
+  "environment": "safari-latest, staging, data set A",
+  "status": "passed",
+  "steps": [
+    "Open the catalogue",
+    "Click the Mugs category",
+    "Check the list"
+  ],
+  "started_at": "2026-11-29T09:00:00Z"
+}

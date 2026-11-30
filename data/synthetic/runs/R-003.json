@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-003",
+  "test_id": "TC-PAY-03",
+  "spec_ref": "S-08",
+  "environment": "edge-latest, staging, data set B",
+  "status": "failed",
+  "steps": [
+    "Add an item to the basket",
+    "Go to checkout",
+    "Enter a valid test card",
+    "Click Pay now"
+  ],
+  "started_at": "2026-11-29T09:00:00Z",
+  "failed_step": 4,
+  "expected": "Payment succeeds and the confirmation page opens",
+  "actual": "Pay now button does nothing",
+  "screenshot": "data/synthetic/runs/screenshots/R-003.png",
+  "log": "data/synthetic/runs/logs/R-003.log"
+}

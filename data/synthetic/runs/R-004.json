@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-004",
+  "test_id": "TC-PAY-04",
+  "spec_ref": "S-09",
+  "environment": "chrome-latest, staging, data set B",
+  "status": "failed",
+  "steps": [
+    "Add an item to the basket",
+    "Go to checkout",
+    "Enter a declined test card",
+    "Click Pay now"
+  ],
+  "started_at": "2026-11-29T09:00:00Z",
+  "failed_step": 4,
+  "expected": "A clear payment failure message is shown",
+  "actual": "A blank page is shown",
+  "screenshot": "data/synthetic/runs/screenshots/R-004.png",
+  "log": "data/synthetic/runs/logs/R-004.log"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "R-002",
+  "test_id": "TC-BASKET-02",
+  "spec_ref": "S-07",
+  "environment": "chrome-latest, staging, data set A",
+  "status": "failed",
+  "steps": [
+    "Log in",
+    "Add the blue mug to the basket",
+    "Log out and log in again",
+    "Open the basket"
+  ],
+  "started_at": "2026-11-29T09:00:00Z",
+  "failed_step": 4,
+  "expected": "The basket still holds the blue mug",
+  "actual": "The basket is empty",
+  "screenshot": "data/synthetic/runs/screenshots/R-002.png",
+  "log": "data/synthetic/runs/logs/R-002.log"
+}
