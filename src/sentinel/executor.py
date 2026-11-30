@@ -1,17 +1,21 @@
-"""The only module that writes to a tracker (AGT-6, ACT-1)."""
-import json
-from pathlib import Path
-
-import jsonschema
+"""The only module that writes to a tracker (AGT-6, ACT-1, ACT-6)."""
+import copy
+from dataclasses import dataclass
+from datetime import datetime, timezone
 
 from sentinel.guardrails.killswitch import check
-
-_SCHEMA = json.loads((Path(__file__).resolve().parents[2] / "schemas" / "draft.v1.json")
-                     .read_text(encoding="utf-8"))
+from sentinel.guardrails.schema_check import SchemaError, validate
+from sentinel.trackers.render import render_issue
 
 
 class WriteBlocked(Exception):
     pass
+
+
+@dataclass
+class Result:
+    status: str  # "created" or "duplicate"
+    issue_id: str
 
 
 class Executor:
@@ -23,21 +27,40 @@ class Executor:
                            action="blocked", reason=reason)
         raise WriteBlocked(reason)
 
-    def create(self, draft: dict, project: str) -> str:
+    def approve(self, draft: dict, approver: str, project: str, edited: bool = False) -> Result:
+        """Record the owner's approval, then create. The card calls this, never the tracker."""
+        d = copy.deepcopy(draft)
+        check(project, tier=2, audit=self._audit, config_dir=self._cfg, draft_id=d.get("draft_id"))
+        d["approval"] = {"status": "edited" if edited else "approved", "approver": approver,
+                         "at": datetime.now(timezone.utc).isoformat()}
+        self._audit.append(spec="SPEC-05", project=project, draft_id=d["draft_id"], action="approved",
+                           input=d["source_refs"], output=d["title"], decision={"by": approver, **d["approval"]})
+        return self.create(d, project)
+
+    def reject(self, draft: dict, approver: str, project: str) -> None:
+        self._audit.append(spec="SPEC-05", project=project, draft_id=draft["draft_id"], action="rejected",
+                           input=draft["source_refs"], decision={"by": approver, "status": "rejected"})
+
+    def create(self, draft: dict, project: str) -> Result:
         draft_id = draft.get("draft_id")
         try:
-            jsonschema.validate(draft, _SCHEMA)
-        except jsonschema.ValidationError as e:
-            self._block(project, draft_id, f"schema: {e.message}")
+            validate(draft, "draft.v1.json")
+        except SchemaError as e:
+            self._block(project, draft_id, f"schema: {e}")
         check(project, tier=2, audit=self._audit, config_dir=self._cfg, draft_id=draft_id)
         a = draft["approval"]
         if a["status"] not in ("approved", "edited") or not a.get("approver") or not a.get("at"):
             self._block(project, draft_id, "no recorded approval")
-        issue_id = self._tracker.create_issue(draft)
+        existing = self._tracker.find_by_dedupe_key(draft["dedupe_key"])  # ACT-6
+        if existing:
+            self._audit.append(spec="SPEC-05", project=project, draft_id=draft_id, action="duplicate",
+                               issue_id=existing, decision={"by": a["approver"]})
+            return Result("duplicate", existing)
+        issue_id = self._tracker.create_issue(render_issue(draft))
         self._audit.append(spec="SPEC-06", project=project, draft_id=draft_id, action="created",
                            decision={"by": a["approver"], "at": a["at"], "status": a["status"]},
                            issue_id=issue_id, output=draft["title"], input=draft["source_refs"])
-        return issue_id
+        return Result("created", issue_id)
 
     def comment(self, issue_id: str, body: str, project: str) -> None:
         check(project, tier=1, audit=self._audit, config_dir=self._cfg, issue_id=issue_id)
