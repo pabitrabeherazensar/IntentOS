@@ -33,6 +33,7 @@ class GitHubIssuesTracker:
         self.repo = repo
         self._token = token or os.environ["SANDBOX_TRACKER_WRITE_TOKEN"]
         self._s = session or requests
+        self._created: dict[str, str] = {}  # the issue list API can lag right after a create
 
     def __repr__(self):
         return f"GitHubIssuesTracker(repo={self.repo!r})"
@@ -45,7 +46,9 @@ class GitHubIssuesTracker:
                          json={"title": issue["title"], "body": issue["body"], "labels": issue["labels"]})
         if r.status_code != 201:
             raise RuntimeError(f"issue create failed: {r.status_code}")
-        return r.json()["html_url"]
+        url = r.json()["html_url"]
+        self._created[issue["dedupe_key"]] = url
+        return url
 
     def add_comment(self, issue_id: str, body: str) -> None:
         number = issue_id.rstrip("/").split("/")[-1]
@@ -55,6 +58,8 @@ class GitHubIssuesTracker:
             raise RuntimeError(f"comment failed: {r.status_code}")
 
     def find_by_dedupe_key(self, key: str) -> str | None:
+        if key in self._created:
+            return self._created[key]
         page = 1
         while True:
             r = self._s.get(f"{API}/repos/{self.repo}/issues", headers=self._h(), timeout=30,

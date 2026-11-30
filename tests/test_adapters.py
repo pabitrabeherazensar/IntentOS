@@ -73,3 +73,11 @@ def test_tracker_add_comment():
     s = Session([Resp(201, {})])
     tracker(s).add_comment("https://github.com/acme/sandbox/issues/3", "AI-generated note")
     assert s.calls[0][1].endswith("/repos/acme/sandbox/issues/3/comments")
+
+
+def test_tracker_finds_an_issue_it_just_created_even_if_the_list_api_lags():
+    s = Session([Resp(201, {"html_url": "https://github.com/acme/sandbox/issues/9"}), Resp(200, [])])
+    t = tracker(s)
+    t.create_issue({"title": "T", "body": "B", "labels": [], "dedupe_key": "k9"})
+    assert t.find_by_dedupe_key("k9").endswith("/issues/9")
+    assert len(s.calls) == 1  # no list call needed
