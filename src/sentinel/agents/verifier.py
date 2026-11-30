@@ -6,8 +6,9 @@ from sentinel.guardrails.schema_check import SchemaError, validate
 
 
 class Verifier:
-    def __init__(self, baseline, project, audit, config_dir=None):
+    def __init__(self, baseline, project, audit, config_dir=None, sprints=None):
         self.baseline, self.project, self.audit, self.config_dir = baseline, project, audit, config_dir
+        self.sprints = sprints or {}
 
     def _check(self, f: dict) -> str | None:
         """Return a rejection reason, or None when the finding passes."""
@@ -25,7 +26,7 @@ class Verifier:
             return f"confidence {f['confidence']} below threshold {threshold}"
         if "impact_days" in f:
             from sentinel.agents.schedule_risk import recompute_matches  # SPEC-04
-            if not recompute_matches(f["impact_days"]):
+            if not recompute_matches(f["impact_days"], self.sprints):
                 return "impact calculation does not match its inputs"
         return None
 
