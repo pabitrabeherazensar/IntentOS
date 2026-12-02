@@ -1,6 +1,6 @@
 # One-day build
 
-This compresses the four-week plan in `plan.md` into one working day. Protect the skeleton first. If time runs out, cut from P2, never from P0.
+This compresses the original four-week plan (removed on 2026-12-02; see git history) into one working day. Protect the skeleton first. If time runs out, cut from P2, never from P0.
 
 ## Goal
 

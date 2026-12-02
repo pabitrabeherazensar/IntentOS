@@ -44,7 +44,7 @@ Sentinel is a demo project for the team and a reusable template for other teams.
 
 ```
 CLAUDE.md
-docs/                  rulebook.md, plan.md, one-day-build.md, specs/
+docs/                  rulebook.md, one-day-build.md, sdd-trace.md, specs/
 schemas/               finding.v1.json, draft.v1.json, run-result.v1.json
 config/projects/       one YAML per project: kill_switch, budget, thresholds
 src/sentinel/
