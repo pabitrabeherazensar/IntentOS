@@ -1,0 +1,7 @@
+{
+  "name": "sentinel",
+  "version": "0.1.0",
+  "description": "IntentOS Sentinel: drafts stories and bugs from team discussions and failed automation runs, checked against the contracted baseline. An owner approves before anything is created.",
+  "author": { "name": "IntentOS team" },
+  "keywords": ["stories", "bugs", "scope", "approval", "guardrails"]
+}

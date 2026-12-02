@@ -1,0 +1,11 @@
+{
+  "name": "intentos",
+  "owner": { "name": "IntentOS team" },
+  "plugins": [
+    {
+      "name": "sentinel",
+      "source": "./plugin",
+      "description": "Drafts stories and bugs against the contracted baseline; an owner approves before anything is created."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Sentinel guardrails: ask a person before approve, block when the kill switch is on, keep raw names and emails out of prompts.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_sentinel_sentinel__approve",
+        "hooks": [{ "type": "command", "command": "sentinel-hook approve", "timeout": 30 }]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [{ "type": "command", "command": "sentinel-hook prompt", "timeout": 10 }]
+      }
+    ]
+  }
+}

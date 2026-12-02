@@ -17,9 +17,12 @@ class Retriever:
     def __init__(self, baseline: Baseline):
         self.baseline = baseline
         self._ids = list(baseline.clauses)
-        self._bm25 = BM25Okapi([_tok(f"{c['title']} {c['text']}") for c in baseline.clauses.values()])
+        corpus = [_tok(f"{c['title']} {c['text']}") for c in baseline.clauses.values()]
+        self._bm25 = BM25Okapi(corpus) if corpus else None  # a new project may have no clauses yet
 
     def top_k(self, query: str, k: int = 3) -> list[dict]:
+        if self._bm25 is None:
+            return []  # nothing in the baseline matches, so the caller raises an open question (EVD-7)
         scores = self._bm25.get_scores(_tok(query))
         ranked = sorted(zip(self._ids, scores), key=lambda p: -p[1])[:k]
         return [self.baseline.get(i) for i, s in ranked if s > 0]

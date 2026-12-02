@@ -11,6 +11,16 @@ Double-click `Start-Sentinel.cmd`. A browser page opens with two pages:
 
 The assistant never creates issues. Text you paste is masked before anything is stored. Until a real model is connected (set `SENTINEL_LLM=github` in `.env`), the page uses a demo model that only understands the demo examples.
 
+## Use it as a Claude Code plugin (any project)
+
+1. Install the engine once: `py -m pip install "sentinel[plugin] @ git+https://github.com/pabitrabeherazensar/IntentOS"` (adds `sentinel-mcp`, `sentinel-hook`, `sentinel-init`; make sure the Python Scripts folder is on PATH), then `py -m spacy download en_core_web_sm`.
+2. In Claude Code: `/plugin marketplace add pabitrabeherazensar/IntentOS`, then `/plugin install sentinel@intentos`.
+3. In your project run `/sentinel:init`. It creates `.sentinel/` with the kill switch **on**. Fill `.sentinel/baseline/` with masked or synthetic data and set `tracker.sandbox_repo`.
+4. Use `/sentinel:story <file>` and `/sentinel:bug <run.json> [screenshot] [log]`. Pass **file paths**, not pasted text: files are masked before any model; a hook blocks prompts that contain emails or known names (EXC-8).
+5. The owner runs `/sentinel:approve <id>`. Claude Code asks a person every time, and it is blocked while the kill switch is on. The Streamlit owner card remains the stronger approval path.
+
+Tokens stay in `.env` and are read only by the MCP server process; Claude never sees them. A plugin cannot ship permission rules, so never add `approve` to your allow list.
+
 ## Run it (no accounts needed)
 
 ```

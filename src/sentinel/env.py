@@ -14,10 +14,28 @@ from sentinel.trackers.fake import FakeTracker
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def home() -> Path | None:
+    """The project's `.sentinel` folder when running as a plugin (SPEC-13). None means the repo layout."""
+    h = os.environ.get("SENTINEL_HOME")
+    return Path(h) if h else None
+
+
+def data_dir() -> Path:
+    h = home()
+    return h / "baseline" if h else ROOT / "data" / "synthetic"
+
+
+def config_dir() -> Path | None:
+    h = home()
+    return h / "config" if h else None
+
+
 def paths():
     load_dotenv(ROOT / ".env")
-    return (Path(os.environ.get("SENTINEL_QUEUE", ROOT / "audit" / "queue.json")),
-            Path(os.environ.get("SENTINEL_AUDIT", ROOT / "audit" / "audit.jsonl")))
+    h = home()
+    base = h / "audit" if h else ROOT / "audit"
+    return (Path(os.environ.get("SENTINEL_QUEUE", base / "queue.json")),
+            Path(os.environ.get("SENTINEL_AUDIT", base / "audit.jsonl")))
 
 
 def make_tracker(project="demo"):
@@ -25,14 +43,14 @@ def make_tracker(project="demo"):
     if os.environ.get("SENTINEL_TRACKER", "github" if os.environ.get("SANDBOX_TRACKER_WRITE_TOKEN") else "fake") == "fake":
         return FakeTracker()
     from sentinel.trackers.github_issues import GitHubIssuesTracker
-    return GitHubIssuesTracker(repo=load_project(project)["tracker"]["sandbox_repo"])
+    return GitHubIssuesTracker(repo=load_project(project, config_dir())["tracker"]["sandbox_repo"])
 
 
 def make_owner(project="demo"):
     qpath, apath = paths()
     audit = AuditLog(apath)
     queue = Queue(qpath)
-    return Owner(queue, Executor(make_tracker(project), audit), project), queue, audit
+    return Owner(queue, Executor(make_tracker(project), audit, config_dir()), project), queue, audit
 
 
 def make_assistant(project="demo", session=None):
@@ -52,9 +70,9 @@ def make_assistant(project="demo", session=None):
         real = FakeLLM(reply_fn=scripted_model)
     else:
         from sentinel.llm.github_models import GitHubModelsLLM
-        real = GitHubModelsLLM(model=load_project(project).get("llm", {}).get("model", "openai/gpt-4o-mini"))
-    llm = build_llm(real, project, f"chat-{session}", audit)
-    data = ROOT / "data" / "synthetic"
-    pipe = Pipeline(llm, project, audit, queue, data, evidence_dir=ROOT / "audit" / "evidence")
-    return Assistant(pipe, queue, audit, project, evidence_dir=ROOT / "audit" / "evidence", session=session), \
+        real = GitHubModelsLLM(model=load_project(project, config_dir()).get("llm", {}).get("model", "openai/gpt-4o-mini"))
+    llm = build_llm(real, project, f"chat-{session}", audit, config_dir())
+    evidence = qpath.parent / "evidence"
+    pipe = Pipeline(llm, project, audit, queue, data_dir(), config_dir(), evidence_dir=evidence)
+    return Assistant(pipe, queue, audit, project, evidence_dir=evidence, session=session), \
         queue, audit, offline

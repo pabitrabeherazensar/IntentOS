@@ -50,6 +50,7 @@ Each needs a reason, an approver and an end date. The approver is the lead, to c
 | EXC-5 | EVD-5 | If SPEC-04 is skipped, the card shows no impact estimate | Schedule-risk agent deferred | Lead (to confirm) | N/A: SPEC-04 was built, so this exception is not used |
 | EXC-6 | CLAUDE.md workflow | All specs built in one session, one branch per spec, instead of a fresh session per spec | Owner asked for the whole project in one day | Owner of this build (lead to confirm) | End of the one-day build |
 | EXC-7 | DAT-2 (quality, not a breach) | The Presidio name model over-masks some words (for example Safari and Apple Pay become PERSON) | Over-masking is the safe direction; recorded so the eval is read with it in mind | Lead (to confirm) | When masking is tuned |
+| EXC-8 | DAT-2 (proposed, residual risk) | Inside Claude Code, text a user types reaches Claude's model before Sentinel can mask it. Mitigation: a prompt hook blocks emails, client names and known team names, and the commands take file paths, which the MCP server masks before any model. A name not on the deny list still gets through | Hooks can block a prompt but cannot rewrite it, so masking at the prompt is not possible | Lead (to confirm before any non-synthetic data) | Before real client data is used |
 
 ## Rulebook decisions, closed for today
 
@@ -89,3 +90,4 @@ Each needs a reason, an approver and an end date. The approver is the lead, to c
 ## Added after the one-day scope
 
 - SPEC-12 (chat assistant for PM, PO and BA) was added at the owner's request on 2026-11-30 and approved with its plan. It drafts only; the owner card still approves.
+- SPEC-13 (Sentinel as a Claude Code plugin) was added at the owner's request on 2026-12-02 and approved with its plan. The plugin drafts and queues; `approve` asks a person every time and is blocked by the kill switch. Proposed exception EXC-8 records the DAT-2 residual risk for the lead.

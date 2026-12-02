@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sentinel": {
+      "command": "sentinel-mcp",
+      "args": [],
+      "env": {
+        "SENTINEL_HOME": "${CLAUDE_PROJECT_DIR}/.sentinel",
+        "SENTINEL_PROJECT": "project"
+      }
+    }
+  }
+}

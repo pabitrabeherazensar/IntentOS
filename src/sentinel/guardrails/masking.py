@@ -10,8 +10,7 @@ from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
 
-CLIENT_IDENTIFIERS = ["Northwind Traders", "Northwind"]
-KNOWN_NAMES = ["Priya Natarajan", "Tom Becker", "Aisha Khan", "Marcus Lindqvist", "Elena Rossi"]
+from sentinel.guardrails.denylist import CLIENT_IDENTIFIERS, KNOWN_NAMES  # noqa: E402
 
 _OPERATORS = {
     "PERSON": OperatorConfig("replace", {"new_value": "<PERSON>"}),
