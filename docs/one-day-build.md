@@ -91,3 +91,4 @@ Each needs a reason, an approver and an end date. The approver is the lead, to c
 
 - SPEC-12 (chat assistant for PM, PO and BA) was added at the owner's request on 2026-11-30 and approved with its plan. It drafts only; the owner card still approves.
 - SPEC-13 (Sentinel as a Claude Code plugin) was added at the owner's request on 2026-12-02 and approved with its plan. The plugin drafts and queues; `approve` asks a person every time and is blocked by the kill switch. Proposed exception EXC-8 records the DAT-2 residual risk for the lead.
+- On 2026-12-02 the owner chose to keep only what the plugin needs. Removed: the Streamlit pages (`app/`), `Start-Sentinel.cmd`, the demo and eval runners, the synthetic-data generator scripts and their tests. Kept: the engine, guardrails, tracker adapters, schemas, the synthetic baseline (test fixtures and the offline model) and all docs. The owner approves through `/sentinel:approve`. Everything removed is in git history.

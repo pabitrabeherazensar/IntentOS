@@ -56,7 +56,7 @@ Name tests after the spec id (SDD-7).
 - Logic lives in `src/sentinel/plugin_service.py` (plain Python, no MCP SDK); `src/sentinel/mcp_server.py` is a thin stdio wrapper; `src/sentinel/hook.py` holds the hook checks.
 - The tracker write token lives only in the MCP server process (AGT-6). `executor.py` stays the only writer.
 - Residual risk: text typed into Claude Code reaches Claude's model before Sentinel can mask it. Mitigated by the prompt hook and file-path inputs; recorded as EXC-8 in `docs/one-day-build.md` for the lead to confirm.
-- Approve through Claude Code is weaker than the Streamlit card. The card stays as the stronger path.
+- Approve through Claude Code relies on the permission prompt and the hook; the Streamlit card that was a stronger path was removed on 2026-12-02. Never add `approve` to an allow list.
 
 ## Done when
 

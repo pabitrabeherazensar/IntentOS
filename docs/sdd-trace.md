@@ -45,3 +45,5 @@ Synthetic data (`1106aad`), orchestrator, LangGraph wiring, GitHub adapters (`a2
 - **SPEC-03 and SPEC-01 on a real model:** their tests use a fake LLM. Model quality is unmeasured until `py -m sentinel.eval --live` runs. GitHub Models was blocked by the network when tried.
 - **Live proof:** the sandbox tracker path (story, bug, duplicate block, kill switch, audit trail) ran against a real sandbox repo with the scripted model. The duplicate check needed a fix after the first live run (issue list lag), see `5232381`.
 - **Exceptions awaiting the lead:** EXC-1 to EXC-4, EXC-6 and EXC-7 in `docs/one-day-build.md`.
+
+Note (2026-12-02): `app/`, `sentinel.demo` and `sentinel.eval` named in earlier rows were removed when the project was cut down to the plugin; their page and runner tests were removed with them. See git history.

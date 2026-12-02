@@ -120,31 +120,3 @@ def test_spec12_budget_cap_pauses_and_needs_human_ok(tmp_path, write_cfg, cfg_di
         a.resume("pm-anna", human_ok=False)
     a.resume("pm-anna", human_ok=True, extra_calls=10)
     assert a.story_from_text("pm-anna", STORY_TEXT).status == "draft"
-
-
-def test_spec12_page_renders(tmp_path, monkeypatch):
-    from streamlit.testing.v1 import AppTest
-    monkeypatch.setenv("SENTINEL_QUEUE", str(tmp_path / "q.json"))
-    monkeypatch.setenv("SENTINEL_AUDIT", str(tmp_path / "a.jsonl"))
-    monkeypatch.setenv("SENTINEL_TRACKER", "fake")
-    for page in ("assistant.py", "home.py"):
-        at = AppTest.from_file(str(ROOT / "app" / page), default_timeout=60).run()
-        assert not at.exception, page
-
-
-def test_spec12_page_story_flow_end_to_end(tmp_path, monkeypatch):
-    from streamlit.testing.v1 import AppTest
-    monkeypatch.setenv("SENTINEL_QUEUE", str(tmp_path / "q.json"))
-    monkeypatch.setenv("SENTINEL_AUDIT", str(tmp_path / "a.jsonl"))
-    monkeypatch.setenv("SENTINEL_TRACKER", "fake")
-    at = AppTest.from_file(str(ROOT / "app" / "assistant.py"), default_timeout=60).run()
-    at.sidebar.text_input(key="user_name").set_value("Anna (PM)").run()
-    at.text_area[0].set_value(STORY_TEXT)
-    next(b for b in at.button if b.label == "Draft story").click().run()
-    assert not at.exception and any("draft" in s.value.lower() for s in at.success)
-    next(b for b in at.button if b.label == "Send for approval").click().run()
-    assert any("Sent to the owner" in s.value for s in at.success)
-    q = Queue(tmp_path / "q.json")
-    assert q.pending()[0]["requested_by"] == "Anna (PM)"
-    stored = (tmp_path / "a.jsonl").read_text(encoding="utf-8") + (tmp_path / "q.json").read_text(encoding="utf-8")
-    assert not any(x in stored for x in RAW)

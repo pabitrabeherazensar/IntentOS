@@ -37,7 +37,7 @@ Sentinel is a demo project for the team and a reusable template for other teams.
 - Tracker: issues in a **separate sandbox GitHub repo**, behind a tracker adapter. Never write to this repo's own issues.
 - LLM: **GitHub Models** (free tier), behind an LLM interface so Azure OpenAI is a config swap later. Add a fake LLM client for tests.
 - Chat and mail feed: simulated JSON files, behind a source interface.
-- Orchestration: LangGraph. Retrieval: BM25. Masking: Presidio. Owner card: Streamlit.
+- Orchestration: LangGraph. Retrieval: BM25. Masking: Presidio.
 - Audit log: append-only JSONL file, git-ignored.
 
 ## Target layout
@@ -56,7 +56,8 @@ src/sentinel/
   trackers/            base interface, github_issues, fake
   executor.py
   demo.py
-app/card.py            Streamlit owner card
+plugin/                Claude Code plugin (manifest, commands, skills, hooks, .mcp.json)
+.claude-plugin/        marketplace.json
 data/synthetic/        sow, backlog, threads, sprints, runs (with screenshots)
 tests/
 ```
@@ -64,8 +65,7 @@ tests/
 ## Commands to keep working
 
 - `pytest -q`: all tests
-- `python -m sentinel.demo`: the end-to-end demo run
-- `streamlit run app/card.py`: the owner approval card
+- `sentinel-mcp`, `sentinel-hook`, `sentinel-init`: the plugin's MCP server, hooks and project scaffold
 
 ## Cost discipline
 

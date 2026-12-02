@@ -52,13 +52,3 @@ def test_card_blocked_by_kill_switch_leaves_item_pending(setup, write_cfg):
     with pytest.raises(ActionBlocked):
         owner.approve("I-0001", approver="owner")
     assert q.get("I-0001")["status"] == "pending" and tracker.issues == []
-
-
-def test_streamlit_card_renders_without_error(tmp_path, monkeypatch):
-    from streamlit.testing.v1 import AppTest
-    monkeypatch.setenv("SENTINEL_QUEUE", str(tmp_path / "q.json"))
-    monkeypatch.setenv("SENTINEL_AUDIT", str(tmp_path / "a.jsonl"))
-    monkeypatch.setenv("SENTINEL_TRACKER", "fake")
-    from conftest import ROOT
-    at = AppTest.from_file(str(ROOT / "app" / "card.py"), default_timeout=30).run()
-    assert not at.exception
