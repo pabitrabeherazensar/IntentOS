@@ -1,5 +1,7 @@
 """GitHub Issues adapter for the sandbox repo (EXC-3). Refuses this repo's own issues."""
+import base64
 import os
+import re
 import subprocess
 
 import requests
@@ -8,6 +10,7 @@ import sentinel.net  # noqa: F401  (OS certificate store)
 from sentinel.trackers.render import marker
 
 API = "https://api.github.com"
+EVIDENCE_BRANCH = "sentinel-evidence"
 
 
 class UnsafeRepo(Exception):
@@ -73,3 +76,37 @@ class GitHubIssuesTracker:
             if len(items) < 100:
                 return None
             page += 1
+
+    # ---- evidence (SPEC-15) -------------------------------------------------------------------
+    def _ensure_evidence_branch(self) -> None:
+        r = self._s.get(f"{API}/repos/{self.repo}/branches/{EVIDENCE_BRANCH}", headers=self._h(), timeout=30)
+        if r.status_code == 200:
+            return
+        if r.status_code != 404:
+            raise RuntimeError(f"evidence branch check failed: {r.status_code}")
+        repo = self._s.get(f"{API}/repos/{self.repo}", headers=self._h(), timeout=30)
+        default = repo.json()["default_branch"]
+        ref = self._s.get(f"{API}/repos/{self.repo}/git/ref/heads/{default}", headers=self._h(), timeout=30)
+        made = self._s.post(f"{API}/repos/{self.repo}/git/refs", headers=self._h(), timeout=30,
+                            json={"ref": f"refs/heads/{EVIDENCE_BRANCH}", "sha": ref.json()["object"]["sha"]})
+        if made.status_code != 201:
+            raise RuntimeError(f"evidence branch create failed: {made.status_code}")
+
+    def store_evidence(self, folder: str, files: list[tuple[str, bytes]]) -> list[str]:
+        """Commit evidence files to the evidence branch of the sandbox repo and return a link for each."""
+        self._ensure_evidence_branch()
+        urls = []
+        for name, data in files:
+            safe = re.sub(r"[^A-Za-z0-9._-]", "_", name)
+            path = f"evidence/{folder}/{safe}"
+            url = f"{API}/repos/{self.repo}/contents/{path}"
+            existing = self._s.get(url, headers=self._h(), timeout=30, params={"ref": EVIDENCE_BRANCH})
+            body = {"message": f"Evidence for approved bug ({safe})", "branch": EVIDENCE_BRANCH,
+                    "content": base64.b64encode(data).decode()}
+            if existing.status_code == 200:
+                body["sha"] = existing.json()["sha"]
+            put = self._s.put(url, headers=self._h(), json=body, timeout=30)
+            if put.status_code not in (200, 201):
+                raise RuntimeError(f"evidence upload failed: {put.status_code}")
+            urls.append(f"https://github.com/{self.repo}/blob/{EVIDENCE_BRANCH}/{path}")
+        return urls

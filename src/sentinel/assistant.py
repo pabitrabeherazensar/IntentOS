@@ -93,6 +93,8 @@ class Assistant:
         if run["status"] == "passed":
             self._log("assistant_draft", requested_by=user, input=run["run_id"], verdict="no_bug")
             return Reply("no_bug", "This run passed, so there is no bug to report.")
+        run = {**run, "steps": [mask(x) for x in run["steps"]],  # DAT-2: no raw names or emails in drafts
+               "expected": mask(run.get("expected") or ""), "actual": mask(run.get("actual") or "")}
         shot, log = self._evidence(run, screenshot, log_text)
         if not shot or not log:
             return Reply("invalid", "A bug needs both a screenshot and a log. Please upload the missing one.")

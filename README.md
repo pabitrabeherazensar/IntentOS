@@ -35,6 +35,20 @@ Sentinel reads **opted-in Teams channels** and **one shared project mailbox**, w
 
 Limits: the first live run may need small fixes because this was built against the Graph documentation, not a real tenant. Attachments (docx, pdf, xlsx), chats and push notifications are not supported. Each sync handles at most `max_threads` new threads and stops at the budget cap.
 
+## Connect CI/CD (failed runs become bugs with evidence)
+
+Sentinel reads failed automated test runs from **GitHub Actions, Azure DevOps, Jenkins or a drop folder**, read-only, and drafts a bug for each failed test. After the owner approves, the issue is created and the **masked log is stored with it** and linked in a comment.
+
+**What your pipeline must do:** publish one artifact (default name `test-results`) that contains the **JUnit XML** and the **screenshots**. Name a screenshot after the test, or print `[[ATTACHMENT|file.png]]` in the test output. A failed test with no screenshot or no log is reported as needing evidence and is not drafted.
+
+**Setup** (`.sentinel/config/project.yaml`, block `ci:`): set `enabled: true`, pick `provider`, and fill that provider's names (repo and workflow; organization, project and pipeline id; Jenkins url and job; or a folder path). Put a **read-only** token in `.env` as `SENTINEL_CI_TOKEN` (Jenkins also `SENTINEL_CI_USER`). Never put it in the config.
+
+**Try it:** `sentinel-ci-check` lists recent failed runs with counts only (no log text). Then in Claude Code run `/sentinel:ci`, send drafts for approval, and the owner runs `/sentinel:approve <id>`.
+
+**Evidence rules:** only the executor stores evidence, after approval. GitHub has no upload for issue attachments, so files go to a `sentinel-evidence` branch of the **sandbox repo** (keep it private) and are linked from a comment. **Screenshots are off by default** because they cannot be masked yet (EXC-10); set `evidence.attach_screenshots: true` only if your tests show no personal data. A failed upload never loses the issue.
+
+Limits: built against the public API documentation with fake HTTP, not yet verified on real systems. JUnit has no steps or expectations, so Sentinel infers them from what the tests print and bug quality depends on that. Polling only (no webhooks), no image redaction, no Jira or Azure Boards as the bug tracker.
+
 ## Develop and test
 
 ```

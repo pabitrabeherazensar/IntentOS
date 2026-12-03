@@ -7,6 +7,10 @@ Only the owner/executor path writes to a tracker (AGT-6); this class holds no tr
 import getpass
 from pathlib import Path
 
+from sentinel.ci.bundle import BundleError
+from sentinel.ci.client import CIError
+from sentinel.ci.config import CIConfigError
+from sentinel.ci.sync import CISync
 from sentinel.config import load_project
 from sentinel.sources.config import SourceConfigError
 from sentinel.sources.graph_auth import AuthRequired
@@ -37,11 +41,13 @@ def _read(path: str, what: str) -> tuple[bytes | None, str | None]:
 
 class PluginService:
     def __init__(self, assistant, owner, queue, audit, project, config_dir=None, user=None,
-                 sources=None, state_path=None):
+                 sources=None, state_path=None, ci=None, ci_state_path=None):
         self.assistant, self.owner, self.queue, self.audit = assistant, owner, queue, audit
         self.project, self._cfg = project, config_dir
         self.sources = sources
         self.state_path = Path(state_path or ".sentinel/audit/sync_state.json")
+        self.ci = ci
+        self.ci_state_path = Path(ci_state_path or ".sentinel/audit/ci_state.json")
         self.user = user or getpass.getuser()
         self._drafts: dict[str, dict] = {}
 
@@ -88,6 +94,26 @@ class PluginService:
             self._keep({"drafts": r["drafts"]})
         return res
 
+    # ---- CI/CD failed runs (SPEC-15): read-only, drafts only ----------------------------------------
+    def sync_ci(self) -> dict:
+        """Read failed CI runs (JUnit XML, screenshots, logs) and return masked bug drafts. Creates nothing."""
+        if self.ci is None:
+            return {"status": "error", "message": "CI sync is not set up.", "results": []}
+        try:
+            provider, opts = self.ci.build()
+            res = CISync(provider, self.assistant, self.audit, self.ci_state_path, self.project, self.user,
+                         opts).run()
+        except (CIConfigError, CIError, BundleError) as e:
+            return {"status": "error", "message": str(e), "results": []}
+        for r in res["results"]:
+            self._keep({"drafts": r["drafts"]})
+        return res
+
+    def ci_status(self) -> dict:
+        if self.ci is None:
+            return {"enabled": False, "problems": ["CI sync is not set up."]}
+        return self.ci.status()
+
     def source_status(self) -> dict:
         if self.sources is None:
             return {"enabled": False, "problems": ["Teams and Outlook sources are not set up."]}
@@ -121,7 +147,7 @@ class PluginService:
     def approve(self, item_id: str) -> dict:
         """No approver argument: the approver is the OS user. Raises ActionBlocked if the kill switch is on."""
         res = self.owner.approve(item_id, self.user)
-        return {"status": res.status, "issue_id": res.issue_id}
+        return {"status": res.status, "issue_id": res.issue_id, "evidence": list(res.evidence)}
 
     def reject(self, item_id: str) -> dict:
         self.owner.reject(item_id, self.user)

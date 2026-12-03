@@ -50,7 +50,8 @@ def make_owner(project="demo"):
     qpath, apath = paths()
     audit = AuditLog(apath)
     queue = Queue(qpath)
-    return Owner(queue, Executor(make_tracker(project), audit, config_dir()), project), queue, audit
+    return Owner(queue, Executor(make_tracker(project), audit, config_dir(), evidence_dir=qpath.parent / "evidence"),
+                 project), queue, audit
 
 
 def make_assistant(project="demo", session=None):
@@ -88,3 +89,10 @@ def make_sources(project="project"):
     qpath, _ = paths()
     auth = GraphAuth(cfg.get("tenant_id", ""), cfg.get("client_id", ""), qpath.parent / "msal_cache.bin")
     return SourceSetup(cfg, auth=auth, client=GraphClient(auth.token))
+
+
+def make_ci(project="project"):
+    """CI/CD failed-run reader from the project config. The read token comes from SENTINEL_CI_TOKEN only."""
+    from sentinel.ci.config import CISetup
+
+    return CISetup(load_project(project, config_dir()).get("ci") or {})

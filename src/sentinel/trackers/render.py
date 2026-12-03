@@ -1,4 +1,5 @@
 """Render a draft into an issue using the rulebook section 7 templates."""
+from pathlib import PurePath
 
 
 def marker(key: str) -> str:
@@ -14,7 +15,7 @@ def render_issue(draft: dict) -> dict:
     lines += [f"Then {t}" for t in draft["then"]]
     if draft["kind"] == "bug":
         lines += [f"Actual: {draft['actual']}", f"Severity: {draft['severity']}",
-                  "Evidence: " + ", ".join(draft.get("evidence", []))]
+                  "Evidence: " + ", ".join(PurePath(e).name for e in draft.get("evidence", []))]
     lines.append("Source: " + ", ".join(draft["source_refs"]))
     lines.append(f"Spec ref: {draft.get('spec_ref') or 'none'}")
     oq = draft.get("open_questions") or []

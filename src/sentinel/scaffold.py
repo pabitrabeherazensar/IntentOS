@@ -28,6 +28,18 @@ sources:                   # Teams and Outlook, read-only. Off until filled in a
   mail: {}                 # one shared project mailbox: {mailbox: "shared@yourco.com", folder: "Inbox"}
   lookback_days: 7
   max_threads: 10
+ci:                        # CI/CD failed runs to bugs (read-only). Token: SENTINEL_CI_TOKEN in .env
+  enabled: false
+  provider: github_actions # github_actions | azure_devops | jenkins | folder
+  environment: "CI"
+  lookback_days: 3
+  max_runs: 10
+  github_actions: {repo: "", workflow: "", artifact: "test-results"}
+  azure_devops: {organization: "", project: "", pipeline_id: 0, artifact: "test-results"}
+  jenkins: {url: "", job: "", artifact_prefix: "test-results/"}
+  folder: {path: ""}
+evidence:
+  attach_screenshots: false   # screenshots cannot be masked yet; turn on only if tests show no personal data
 """
 
 FILES = {

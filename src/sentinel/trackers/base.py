@@ -9,3 +9,6 @@ class Tracker(Protocol):
 
     def find_by_dedupe_key(self, key: str) -> str | None:
         """Id or URL of an existing issue carrying the hidden dedupe marker, or None."""
+
+    def store_evidence(self, folder: str, files: list[tuple[str, bytes]]) -> list[str]:
+        """Store evidence files (name, bytes) and return a link for each, in order. Called only by the executor."""
