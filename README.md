@@ -4,6 +4,8 @@ Sentinel watches project inputs (team chat, failed automation runs), checks each
 
 ## Use it as a Claude Code plugin (any project)
 
+Testing on a live project? Follow [TESTING.md](TESTING.md): what to collect first, the steps in order, and what to expect.
+
 1. Install the engine once: `py -m pip install "sentinel[plugin] @ git+https://github.com/pabitrabeherazensar/IntentOS"` (adds `sentinel-mcp`, `sentinel-hook`, `sentinel-init`; make sure the Python Scripts folder is on PATH), then `py -m spacy download en_core_web_sm`.
 2. In Claude Code: `/plugin marketplace add pabitrabeherazensar/IntentOS`, then `/plugin install sentinel@intentos`.
 3. In your project run `/sentinel:init`. It creates `.sentinel/` with the kill switch **on**. Fill `.sentinel/baseline/` with masked or synthetic data and set `tracker.sandbox_repo`.
