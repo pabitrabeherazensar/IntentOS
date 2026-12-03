@@ -4,12 +4,14 @@ version = "0.1.0"
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
-plugin = ["mcp>=1.2,<2"]
+plugin = ["mcp>=1.2,<2", "msal>=1.28"]
 
 [project.scripts]
 sentinel-mcp = "sentinel.mcp_server:main"
 sentinel-hook = "sentinel.hook:main"
 sentinel-init = "sentinel.scaffold:main"
+sentinel-graph-login = "sentinel.graph_cli:login_main"
+sentinel-graph-check = "sentinel.graph_cli:check_main"
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "tests"]

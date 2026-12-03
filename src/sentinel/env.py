@@ -76,3 +76,15 @@ def make_assistant(project="demo", session=None):
     pipe = Pipeline(llm, project, audit, queue, data_dir(), config_dir(), evidence_dir=evidence)
     return Assistant(pipe, queue, audit, project, evidence_dir=evidence, session=session), \
         queue, audit, offline
+
+
+def make_sources(project="project"):
+    """Teams and Outlook setup from the project config. Sign-in is a separate step (sentinel-graph-login)."""
+    from sentinel.sources.config import SourceSetup
+    from sentinel.sources.graph_auth import GraphAuth
+    from sentinel.sources.graph_client import GraphClient
+
+    cfg = load_project(project, config_dir()).get("sources") or {}
+    qpath, _ = paths()
+    auth = GraphAuth(cfg.get("tenant_id", ""), cfg.get("client_id", ""), qpath.parent / "msal_cache.bin")
+    return SourceSetup(cfg, auth=auth, client=GraphClient(auth.token))

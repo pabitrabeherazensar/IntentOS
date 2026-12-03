@@ -8,6 +8,10 @@ import getpass
 from pathlib import Path
 
 from sentinel.config import load_project
+from sentinel.sources.config import SourceConfigError
+from sentinel.sources.graph_auth import AuthRequired
+from sentinel.sources.graph_client import GraphError
+from sentinel.sources.sync import Sync
 
 MAX_FILE = 1_000_000
 
@@ -32,9 +36,12 @@ def _read(path: str, what: str) -> tuple[bytes | None, str | None]:
 
 
 class PluginService:
-    def __init__(self, assistant, owner, queue, audit, project, config_dir=None, user=None):
+    def __init__(self, assistant, owner, queue, audit, project, config_dir=None, user=None,
+                 sources=None, state_path=None):
         self.assistant, self.owner, self.queue, self.audit = assistant, owner, queue, audit
         self.project, self._cfg = project, config_dir
+        self.sources = sources
+        self.state_path = Path(state_path or ".sentinel/audit/sync_state.json")
         self.user = user or getpass.getuser()
         self._drafts: dict[str, dict] = {}
 
@@ -65,6 +72,26 @@ class PluginService:
                 return _invalid(err)
             log = blob.decode("utf-8", errors="replace")
         return self._keep(_reply(self.assistant.bug_from_run_file(self.user, raw, shot, log)))
+
+    # ---- Teams and Outlook (SPEC-14): read-only, drafts only -------------------------------------
+    def sync_sources(self) -> dict:
+        """Read opted-in channels and the shared mailbox, return masked story drafts. Creates nothing."""
+        if self.sources is None:
+            return {"status": "error", "message": "Teams and Outlook sources are not set up.", "results": []}
+        try:
+            sources, max_threads = self.sources.build()
+            res = Sync(sources, self.assistant, self.audit, self.state_path, self.project, self.user,
+                       max_threads).run()
+        except (SourceConfigError, AuthRequired, GraphError) as e:
+            return {"status": "error", "message": str(e), "results": []}
+        for r in res["results"]:
+            self._keep({"drafts": r["drafts"]})
+        return res
+
+    def source_status(self) -> dict:
+        if self.sources is None:
+            return {"enabled": False, "problems": ["Teams and Outlook sources are not set up."]}
+        return self.sources.status()
 
     def _keep(self, reply: dict) -> dict:
         for d in reply["drafts"]:

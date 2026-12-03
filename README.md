@@ -12,6 +12,29 @@ Sentinel watches project inputs (team chat, failed automation runs), checks each
 
 Tokens stay in `.env` and are read only by the MCP server process; Claude never sees them. A plugin cannot ship permission rules, so never add `approve` to your allow list.
 
+## Connect Teams and Outlook (read-only)
+
+Sentinel reads **opted-in Teams channels** and **one shared project mailbox**, with your own Microsoft sign-in (delegated, read-only). It never reads 1:1 chats or personal mailboxes (DAT-3), never writes to Microsoft 365 (DAT-6), and masks everything before any model. There is **no client secret** to manage.
+
+**What the tenant admin sets up once**
+1. Entra ID, App registrations, New registration (single tenant). Under Authentication, set **Allow public client flows** to Yes.
+2. API permissions, Microsoft Graph, **Delegated**: `User.Read`, `Team.ReadBasic.All`, `Channel.ReadBasic.All`, `ChannelMessage.Read.All`, `Mail.Read.Shared`. Grant **admin consent**.
+3. Give the test user: membership of each opted-in team, and access to the shared mailbox.
+
+**IDs and access you need to collect**
+- Tenant ID and Application (client) ID of the app registration.
+- For each channel: team ID and channel ID. `sentinel-graph-check` lists them.
+- The shared mailbox address and folder (default `Inbox`).
+- Written consent to read that data (DAT-10), and the lead's confirmation of EXC-8 and EXC-9 in `docs/one-day-build.md`.
+
+**Then, from your project folder**
+1. Edit `sources:` in `.sentinel/config/project.yaml`: tenant_id, client_id, `teams`, `mail`, and set `enabled: true`.
+2. `sentinel-graph-login` and follow the device-code prompt in the terminal (once).
+3. `sentinel-graph-check`. Every source must say OK. A 403 means consent or membership is missing; a 404 means a wrong ID.
+4. In Claude Code run `/sentinel:sync`. It drafts only. Then `submit_draft` and the owner's `/sentinel:approve` as before.
+
+Limits: the first live run may need small fixes because this was built against the Graph documentation, not a real tenant. Attachments (docx, pdf, xlsx), chats and push notifications are not supported. Each sync handles at most `max_threads` new threads and stops at the budget cap.
+
 ## Develop and test
 
 ```

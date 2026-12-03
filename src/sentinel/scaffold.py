@@ -20,6 +20,14 @@ tracker:
   sandbox_repo: "owner/sandbox-repo"   # a SEPARATE repo, never your project's own issues
 llm:
   model: openai/gpt-4o-mini
+sources:                   # Teams and Outlook, read-only. Off until filled in and signed in (sentinel-graph-login)
+  enabled: false
+  tenant_id: ""            # Entra directory (tenant) ID
+  client_id: ""            # app registration (public client, device code allowed)
+  teams: []                # opted-in channels only: - {team_id: "", channel_id: "", name: ""}
+  mail: {}                 # one shared project mailbox: {mailbox: "shared@yourco.com", folder: "Inbox"}
+  lookback_days: 7
+  max_threads: 10
 """
 
 FILES = {
